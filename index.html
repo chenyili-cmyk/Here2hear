@@ -1,0 +1,982 @@
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Here2Hear | Teacher Mental Health Support</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500;600;700&family=Alegreya+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#8A9A5B', // Sage green
+                        secondary: '#F5F5DC', // Warm beige
+                        tertiary: '#E5E4E2', // Light gray
+                        accent: '#A8CD9F', // Soft mint
+                        dark: '#3E4C4A', // Deep teal
+                        light: '#F8F8F8', // Off white
+                    },
+                    fontFamily: {
+                        sans: ['Alegreya Sans', 'sans-serif'],
+                        serif: ['Alegreya', 'serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 6px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.1)',
+                        'hover': '0 10px 15px rgba(0, 0, 0, 0.1), 0 4px 6px rgba(0, 0, 0, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow-sm {
+                text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+            }
+            .transition-all-300 {
+                transition: all 300ms ease-in-out;
+            }
+            .bg-gradient-primary {
+                background: linear-gradient(135deg, #8A9A5B 0%, #A8CD9F 100%);
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-5px);
+            }
+            .font-heading {
+                font-family: 'Alegreya', serif;
+            }
+            .font-body {
+                font-family: 'Alegreya Sans', sans-serif;
+            }
+        }
+    </style>
+</head>
+<body class="bg-light font-body text-dark">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-soft sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="w-10 h-10 rounded-full bg-gradient-primary flex items-center justify-center">
+                    <i class="fa fa-heart-o text-white text-xl"></i>
+                </div>
+                <span class="text-2xl font-bold text-primary font-heading">Here2Hear</span>
+            </div>
+            
+            <!-- Desktop Navigation -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#home" class="text-dark hover:text-primary transition-all-300">Home</a>
+                <a href="journal.html" class="text-dark hover:text-primary transition-all-300">Mood Tracking</a>
+                <a href="#modules" class="text-dark hover:text-primary transition-all-300">Modules</a>
+                <a href="forum.html" class="text-dark hover:text-primary transition-all-300">Peer Forum</a>
+                <a href="resources.html" class="text-dark hover:text-primary transition-all-300">Resources</a>
+                <a href="#dashboard" class="text-dark hover:text-primary transition-all-300">Dashboard</a>
+            </div>
+            
+            <!-- Mobile Navigation Toggle -->
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-dark hover:text-primary focus:outline-none">
+                    <i class="fa fa-bars text-xl"></i>
+                </button>
+            </div>
+            
+            <!-- Auth Buttons -->
+            <div class="hidden md:flex items-center space-x-4">
+                <button class="px-4 py-2 rounded-md text-primary border border-primary hover:bg-primary hover:text-white transition-all-300">Login</button>
+                <button class="px-4 py-2 rounded-md bg-primary text-white hover:bg-opacity-90 transition-all-300">Sign Up</button>
+            </div>
+        </div>
+        
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t border-tertiary">
+            <div class="container mx-auto px-4 py-2 flex flex-col space-y-3">
+                <a href="#home" class="py-2 text-dark hover:text-primary transition-all-300">Home</a>
+                <a href="journal.html" class="py-2 text-dark hover:text-primary transition-all-300">Mood Tracking</a>
+                <a href="#modules" class="py-2 text-dark hover:text-primary transition-all-300">Modules</a>
+                <a href="forum.html" class="py-2 text-dark hover:text-primary transition-all-300">Peer Forum</a>
+                <a href="resources.html" class="py-2 text-dark hover:text-primary transition-all-300">Resources</a>
+                <a href="#dashboard" class="py-2 text-dark hover:text-primary transition-all-300">Dashboard</a>
+                <div class="flex space-x-4 py-2">
+                    <button class="flex-1 px-4 py-2 rounded-md text-primary border border-primary hover:bg-primary hover:text-white transition-all-300">Login</button>
+                    <button class="flex-1 px-4 py-2 rounded-md bg-primary text-white hover:bg-opacity-90 transition-all-300">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="bg-secondary py-16 md:py-24">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-8 md:mb-0">
+                <h1 class="text-4xl md:text-5xl font-bold mb-6 text-dark font-heading">Supporting Teachers' <span class="text-primary">Mental Well-being</span></h1>
+                <p class="text-lg mb-8 text-dark opacity-90">Here2Hear provides a safe space for educators to track their mental health, access resources, and connect with peers. Because when teachers thrive, students thrive.</p>
+                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                    <button class="px-6 py-3 rounded-md bg-primary text-white text-lg font-medium hover:bg-opacity-90 transition-all-300 shadow-soft">Get Started</button>
+                    <button class="px-6 py-3 rounded-md border border-primary text-primary text-lg font-medium hover:bg-primary hover:text-white transition-all-300">Learn More</button>
+                </div>
+            </div>
+            <div class="md:w-1/2">
+                <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/df02679b4834431a852526ba429fe5ca~tplv-a9rns2rl98-image.image?rcl=20251110223154E941666FC7C67545745C&amp;rk3s=8e244e95&amp;rrcfp=f06b921b&amp;x-expires=1765377131&amp;x-signature=IYl6qPOL703wuEhIycE3iy4wBTQ%3D" alt="Teacher journaling" class="rounded-lg shadow-lg w-full">
+            </div>
+        </div>
+    </section>
+    
+    <!-- DASS Test Section -->
+    <section id="dass-test" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-8 md:mb-0">
+                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/651327b23a194dc7aa2751c9ae621037~tplv-a9rns2rl98-image.image?rcl=202511102302432FBA98CB3639F4443DD8&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1765379009&x-signature=7phrQCDr3YTQiBcH5DCm4HkOSNM%3D" alt="Mental health assessment" class="rounded-lg shadow-soft w-full">
+                </div>
+                <div class="md:w-1/2 md:pl-12">
+                    <h2 class="text-3xl font-bold mb-4 font-heading">DASS Mental Health Assessment</h2>
+                    <p class="text-lg mb-6 text-dark opacity-80">Take the Depression, Anxiety, and Stress Scales (DASS) assessment to gain insights into your current mental health state. This validated tool will help you understand your emotional well-being and identify areas where you might need support.</p>
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 rounded-full bg-primary bg-opacity-20 flex items-center justify-center mt-1 mr-4 flex-shrink-0">
+                                <i class="fa fa-check text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1">Scientifically Validated</h4>
+                                <p class="text-dark opacity-80">Based on the widely recognized DASS-21 assessment tool</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 rounded-full bg-primary bg-opacity-20 flex items-center justify-center mt-1 mr-4 flex-shrink-0">
+                                <i class="fa fa-clock-o text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1">Quick & Easy</h4>
+                                <p class="text-dark opacity-80">Complete the assessment in just 5-10 minutes</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 rounded-full bg-primary bg-opacity-20 flex items-center justify-center mt-1 mr-4 flex-shrink-0">
+                                <i class="fa fa-bar-chart text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1">Personalized Results</h4>
+                                <p class="text-dark opacity-80">Receive detailed insights with percentage-based scoring</p>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="dass-test.html" class="inline-block px-8 py-3 rounded-md bg-primary text-white text-lg font-medium hover:bg-opacity-90 transition-all-300 shadow-soft">Start Assessment</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Overview -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 font-heading">How Here2Hear Supports You</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <a href="journal.html" class="block">
+                    <div class="bg-secondary rounded-xl p-6 shadow-soft card-hover h-full">
+                        <div class="w-14 h-14 rounded-full bg-primary bg-opacity-20 flex items-center justify-center mb-4">
+                            <i class="fa fa-book text-primary text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3 font-heading">Mood Tracking & Journaling</h3>
+                        <p class="text-dark opacity-80">Rich text journaling with mood selection, formatting tools, and local storage for your entries.</p>
+                    </div>
+                </a>
+                
+                <!-- Feature 3 -->
+                <a href="forum.html" class="bg-secondary rounded-xl p-6 shadow-soft card-hover block transition-all duration-300 hover:shadow-lg">
+                    <div class="w-14 h-14 rounded-full bg-primary bg-opacity-20 flex items-center justify-center mb-4">
+                        <i class="fa fa-comments text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 font-heading">Peer Support Forum</h3>
+                    <p class="text-dark opacity-80">An anonymous community space for teachers to share experiences and provide mutual support.</p>
+                </a>
+                
+                <!-- Feature 6 -->
+                <div class="bg-secondary rounded-xl p-6 shadow-soft card-hover">
+                    <div class="w-14 h-14 rounded-full bg-primary bg-opacity-20 flex items-center justify-center mb-4">
+                        <i class="fa fa-gamepad text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 font-heading">Mini De-stressing Games</h3>
+                    <p class="text-dark opacity-80">Quick, engaging games designed for instant stress relief during busy days.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+
+
+
+    <!-- Peer Support Forum Section -->
+
+    <!-- Mindfulness Practice Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-8 md:mb-0">
+                    <h2 class="text-3xl font-bold mb-6 font-heading">Mindfulness Practice</h2>
+                    <p class="text-lg mb-6 text-dark opacity-90">Take a moment for yourself with this guided mindfulness exercise designed specifically for teachers.</p>
+                    
+                    <div class="bg-secondary rounded-xl p-6 shadow-soft mb-8">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl font-semibold font-heading">3-Minute Breathing Space</h3>
+                            <span class="px-3 py-1 bg-primary bg-opacity-20 text-primary rounded-full text-sm">3 min</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between bg-white rounded-lg p-4 mb-4">
+                            <div class="flex items-center">
+                                <button class="w-10 h-10 rounded-full bg-primary flex items-center justify-center mr-4">
+                                    <i class="fa fa-play text-white"></i>
+                                </button>
+                                <span class="font-medium">Start Practice</span>
+                            </div>
+                            <span class="text-dark opacity-60">3:00</span>
+                        </div>
+                        
+                        <p class="text-dark opacity-80 text-sm">This quick mindfulness exercise can be done anytime, anywhere - between classes, during planning periods, or whenever you need a moment of calm.</p>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center mt-1 mr-4 flex-shrink-0">
+                                <i class="fa fa-check text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1">Quick Sessions</h4>
+                                <p class="text-dark opacity-80">Short, accessible mindfulness practices for busy schedules.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center mt-1 mr-4 flex-shrink-0">
+                                <i class="fa fa-check text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1">Teacher-Focused</h4>
+                                <p class="text-dark opacity-80">Practices designed to address the unique stressors of teaching.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md:w-1/2 md:pl-12">
+                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/d62f4b1b44b84f049ea10a4894881d24~tplv-a9rns2rl98-image.image?rcl=20251110223154E941666FC7C67545745C&amp;rk3s=8e244e95&amp;rrcfp=f06b921b&amp;x-expires=1765377131&amp;x-signature=rgiMIw30RiSvgclvOd2GlMZedL0%3D" alt="Teacher practicing mindfulness" class="rounded-lg shadow-lg w-full">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    
+    <!-- CTA Section -->
+    <section class="py-16 bg-gradient-primary text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-6 font-heading">Start Your Mental Health Journey Today</h2>
+            <p class="text-lg mb-8 max-w-2xl mx-auto opacity-90">Join thousands of educators who are prioritizing their mental well-being with Here2Hear.</p>
+            <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                <button class="px-8 py-3 rounded-md bg-white text-primary text-lg font-medium hover:bg-opacity-90 transition-all-300 shadow-soft">Sign Up for Free</button>
+                <button class="px-8 py-3 rounded-md border border-white text-white text-lg font-medium hover:bg-white hover:text-primary transition-all-300">Learn More</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center">
+                            <i class="fa fa-heart-o text-primary text-xl"></i>
+                        </div>
+                        <span class="text-2xl font-bold">Here2Hear</span>
+                    </div>
+                    <p class="text-white opacity-70 mb-4">Supporting teachers' mental well-being through tracking, resources, and community.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-white opacity-70 hover:opacity-100 transition-all-300"><i class="fa fa-facebook"></i></a>
+                        <a href="#" class="text-white opacity-70 hover:opacity-100 transition-all-300"><i class="fa fa-twitter"></i></a>
+                        <a href="#" class="text-white opacity-70 hover:opacity-100 transition-all-300"><i class="fa fa-instagram"></i></a>
+                        <a href="#" class="text-white opacity-70 hover:opacity-100 transition-all-300"><i class="fa fa-linkedin"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Features</h3>
+                    <ul class="space-y-2">
+                        <li><a href="journal.html" class="text-white opacity-70 hover:opacity-100 transition-all-300">Mood Tracking</a></li>
+                        <li><a href="forum.html" class="text-white opacity-70 hover:opacity-100 transition-all-300">Peer Forum</a></li>
+                        <li><a href="resources.html" class="text-white opacity-70 hover:opacity-100 transition-all-300">Resource Library</a></li>
+                        <li><a href="#games" class="text-white opacity-70 hover:opacity-100 transition-all-300">Mini De-stressing Games</a></li>
+                        <li><a href="#dass-test" class="text-white opacity-70 hover:opacity-100 transition-all-300">DASS Assessment</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Resources</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-white opacity-70 hover:opacity-100 transition-all-300">Help Center</a></li>
+                        <li><a href="#" class="text-white opacity-70 hover:opacity-100 transition-all-300">Blog</a></li>
+                        <li><a href="#" class="text-white opacity-70 hover:opacity-100 transition-all-300">FAQ</a></li>
+                        <li><a href="#" class="text-white opacity-70 hover:opacity-100 transition-all-300">Contact Support</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Legal</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-white opacity-70 hover:opacity-100 transition-all-300">Terms of Service</a></li>
+                        <li><a href="#" class="text-white opacity-70 hover:opacity-100 transition-all-300">Privacy Policy</a></li>
+                        <li><a href="#" class="text-white opacity-70 hover:opacity-100 transition-all-300">Cookie Policy</a></li>
+                        <li><a href="#" class="text-white opacity-70 hover:opacity-100 transition-all-300">GDPR Compliance</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-white border-opacity-20 mt-8 pt-8 text-center">
+                <p class="text-white opacity-70">© 2025 Here2Hear. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Content Sharing Modal
+        document.addEventListener('DOMContentLoaded', function() {
+            const shareContentBtn = document.getElementById('share-content-btn');
+            const shareModal = document.getElementById('share-modal');
+            const closeModal = document.getElementById('close-modal');
+            const cancelShare = document.getElementById('cancel-share');
+            const shareForm = document.getElementById('share-form');
+            
+            // Open modal
+            shareContentBtn.addEventListener('click', function() {
+                shareModal.classList.remove('hidden');
+            });
+            
+            // Close modal
+            function closeModalFunc() {
+                shareModal.classList.add('hidden');
+            }
+            
+            closeModal.addEventListener('click', closeModalFunc);
+            cancelShare.addEventListener('click', closeModalFunc);
+            
+            // Close modal when clicking outside
+            shareModal.addEventListener('click', function(e) {
+                if (e.target === shareModal) {
+                    closeModalFunc();
+                }
+            });
+            
+            // Form submission
+            shareForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form values
+                const title = document.getElementById('resource-title').value;
+                const category = document.getElementById('resource-category').value;
+                const description = document.getElementById('resource-description').value;
+                const link = document.getElementById('resource-link').value;
+                
+                // Validate form
+                if (!title || !description) {
+                    alert('Please fill in the title and description fields.');
+                    return;
+                }
+                
+                // Simulate successful submission
+                alert('Thank you for sharing your resource! It will be reviewed by our team before being published.');
+                
+                // Reset form and close modal
+                shareForm.reset();
+                closeModalFunc();
+            });
+            
+            // Like buttons
+            const likeButtons = document.querySelectorAll('.fa-heart-o');
+            likeButtons.forEach(button => {
+                button.parentElement.addEventListener('click', function() {
+                    const countElement = this.querySelector('span');
+                    let count = parseInt(countElement.textContent);
+                    
+                    if (button.classList.contains('fa-heart-o')) {
+                        button.classList.remove('fa-heart-o');
+                        button.classList.add('fa-heart');
+                        this.classList.add('text-primary');
+                        countElement.textContent = count + 1;
+                    } else {
+                        button.classList.remove('fa-heart');
+                        button.classList.add('fa-heart-o');
+                        this.classList.remove('text-primary');
+                        countElement.textContent = count - 1;
+                    }
+                });
+            });
+        });
+        
+        // Smooth Scrolling for Anchor Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    const mobileMenu = document.getElementById('mobile-menu');
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                }
+            });
+        });
+        
+        // Mock Mood Chart
+        const ctx = document.createElement('canvas');
+        ctx.id = 'moodChart';
+        ctx.style.display = 'none';
+        document.body.appendChild(ctx);
+        
+        const moodChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+                datasets: [{
+                    label: 'Mood Score',
+                    data: [3, 4, 2, 5, 4, 6, 7],
+                    borderColor: '#8A9A5B',
+                    backgroundColor: 'rgba(138, 154, 91, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 10,
+                        ticks: {
+                            stepSize: 2
+                        }
+                    }
+                }
+            }
+        });
+        
+        // Add animation to cards on scroll
+        function animateOnScroll() {
+            const cards = document.querySelectorAll('.card-hover');
+            
+            cards.forEach(card => {
+                const cardTop = card.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (cardTop < windowHeight * 0.85) {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }
+            });
+        }
+        
+        // Initialize card animations
+        document.querySelectorAll('.card-hover').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        });
+        
+        // Run animation on load and scroll
+        window.addEventListener('load', animateOnScroll);
+        window.addEventListener('scroll', animateOnScroll);
+        
+        // Mini De-stressing Games
+        document.addEventListener('DOMContentLoaded', function() {
+            // Stress Ball Game
+            const stressBall = document.getElementById('stress-ball');
+            const stressBallContainer = document.getElementById('stress-ball-container');
+            const playStressBallBtn = document.getElementById('play-stress-ball');
+            
+            let isSqueezing = false;
+            let squeezeTimeout;
+            
+            function squeezeStressBall() {
+                if (isSqueezing) return;
+                
+                isSqueezing = true;
+                stressBall.style.transform = 'scale(0.85)';
+                
+                // Add vibration if supported
+                if (navigator.vibrate) {
+                    navigator.vibrate(100);
+                }
+                
+                // Randomly change color slightly
+                const colors = ['#8A9A5B', '#9AAE6A', '#A8CD9F', '#B8D9AF'];
+                const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                stressBall.style.filter = `hue-rotate(${Math.random() * 20 - 10}deg)`;
+                
+                // Reset after a short delay
+                squeezeTimeout = setTimeout(() => {
+                    stressBall.style.transform = 'scale(1)';
+                    setTimeout(() => {
+                        isSqueezing = false;
+                    }, 200);
+                }, 500);
+            }
+            
+            function startStressBallGame() {
+                stressBallContainer.addEventListener('mousedown', squeezeStressBall);
+                stressBallContainer.addEventListener('touchstart', squeezeStressBall, { passive: true });
+                document.getElementById('stress-ball-text').textContent = 'Squeeze away your stress!';
+                playStressBallBtn.textContent = 'Playing...';
+                playStressBallBtn.disabled = true;
+                
+                // Auto-stop after 2 minutes
+                setTimeout(() => {
+                    stopStressBallGame();
+                }, 120000);
+            }
+            
+            function stopStressBallGame() {
+                stressBallContainer.removeEventListener('mousedown', squeezeStressBall);
+                stressBallContainer.removeEventListener('touchstart', squeezeStressBall);
+                document.getElementById('stress-ball-text').textContent = 'Click and hold to squeeze';
+                playStressBallBtn.textContent = 'Play Again';
+                playStressBallBtn.disabled = false;
+                stressBall.style.transform = 'scale(1)';
+                clearTimeout(squeezeTimeout);
+                isSqueezing = false;
+            }
+            
+            playStressBallBtn.addEventListener('click', function() {
+                if (this.textContent === 'Play Now' || this.textContent === 'Play Again') {
+                    startStressBallGame();
+                }
+            });
+            
+            // Puzzle Game
+            const puzzleContainer = document.getElementById('puzzle-container');
+            const puzzleImage = document.getElementById('puzzle-image');
+            const playPuzzleBtn = document.getElementById('play-puzzle');
+            
+            let puzzlePieces = [];
+            let puzzleSolved = false;
+            
+            function createPuzzle() {
+                // Clear any existing puzzle
+                while (puzzleContainer.firstChild) {
+                    puzzleContainer.removeChild(puzzleContainer.firstChild);
+                }
+                
+                // Create puzzle pieces
+                const pieceCount = 4;
+                const pieceSize = 100;
+                const imageWidth = 192;
+                const imageHeight = 192;
+                
+                // Create puzzle board
+                const board = document.createElement('div');
+                board.className = 'relative w-full h-full';
+                puzzleContainer.appendChild(board);
+                
+                // Create puzzle pieces
+                for (let i = 0; i < pieceCount; i++) {
+                    const piece = document.createElement('div');
+                    piece.className = 'absolute cursor-move transition-transform duration-200';
+                    piece.style.width = `${pieceSize}px`;
+                    piece.style.height = `${pieceSize}px`;
+                    piece.style.backgroundImage = `url('https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/78c5f840cbd74560969f57e6edd65b51~tplv-a9rns2rl98-image.image?rcl=20251110224457C46D5D245290874868EA&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1765377909&x-signature=DS0yHyu8r9eJuCueyave45SnBls%3D')`;
+                    piece.style.backgroundSize = `${imageWidth}px ${imageHeight}px`;
+                    
+                    // Set piece positions and backgrounds
+                    if (i === 0) {
+                        piece.style.backgroundPosition = '0 0';
+                        piece.style.left = `${Math.random() * 50}%`;
+                        piece.style.top = `${Math.random() * 50}%`;
+                    } else if (i === 1) {
+                        piece.style.backgroundPosition = `${-imageWidth/2}px 0`;
+                        piece.style.left = `${Math.random() * 50}%`;
+                        piece.style.top = `${Math.random() * 50}%`;
+                    } else if (i === 2) {
+                        piece.style.backgroundPosition = '0 -96px';
+                        piece.style.left = `${Math.random() * 50}%`;
+                        piece.style.top = `${Math.random() * 50}%`;
+                    } else if (i === 3) {
+                        piece.style.backgroundPosition = `${-imageWidth/2}px -96px`;
+                        piece.style.left = `${Math.random() * 50}%`;
+                        piece.style.top = `${Math.random() * 50}%`;
+                    }
+                    
+                    // Store correct position
+                    piece.dataset.correctLeft = i % 2 === 0 ? '10%' : '50%';
+                    piece.dataset.correctTop = i < 2 ? '10%' : '50%';
+                    
+                    // Make piece draggable
+                    piece.draggable = true;
+                    piece.addEventListener('dragstart', dragStart);
+                    
+                    board.appendChild(piece);
+                    puzzlePieces.push(piece);
+                }
+                
+                // Create drop zones
+                const dropZones = [];
+                for (let i = 0; i < pieceCount; i++) {
+                    const zone = document.createElement('div');
+                    zone.className = 'absolute border-2 border-dashed border-gray-300 rounded-lg flex items-center justify-center';
+                    zone.style.width = `${pieceSize}px`;
+                    zone.style.height = `${pieceSize}px`;
+                    zone.style.left = i % 2 === 0 ? '10%' : '50%';
+                    zone.style.top = i < 2 ? '10%' : '50%';
+                    zone.dataset.index = i;
+                    zone.addEventListener('dragover', dragOver);
+                    zone.addEventListener('drop', drop);
+                    board.appendChild(zone);
+                    dropZones.push(zone);
+                }
+                
+                // Add puzzle text
+                const puzzleText = document.createElement('div');
+                puzzleText.id = 'puzzle-text';
+                puzzleText.className = 'absolute bottom-0 text-center w-full text-sm text-dark opacity-70';
+                puzzleText.textContent = 'Drag pieces to complete';
+                board.appendChild(puzzleText);
+            }
+            
+            let draggedPiece = null;
+            
+            function dragStart(e) {
+                draggedPiece = this;
+                setTimeout(() => this.style.opacity = '0.5', 0);
+            }
+            
+            function dragOver(e) {
+                e.preventDefault();
+                this.classList.add('border-primary');
+            }
+            
+            function drop(e) {
+                e.preventDefault();
+                this.classList.remove('border-primary');
+                
+                if (draggedPiece) {
+                    const dropZone = this;
+                    const zoneIndex = parseInt(dropZone.dataset.index);
+                    
+                    // Position the piece in the drop zone
+                    draggedPiece.style.left = dropZone.style.left;
+                    draggedPiece.style.top = dropZone.style.top;
+                    draggedPiece.style.opacity = '1';
+                    draggedPiece.style.zIndex = '10';
+                    
+                    // Check if piece is in correct position
+                    if (draggedPiece.dataset.correctLeft === dropZone.style.left && 
+                        draggedPiece.dataset.correctTop === dropZone.style.top) {
+                        draggedPiece.classList.add('correct');
+                        draggedPiece.draggable = false;
+                        
+                        // Check if all pieces are correct
+                        checkPuzzleSolved();
+                    }
+                }
+            }
+            
+            function checkPuzzleSolved() {
+                const correctPieces = document.querySelectorAll('.correct');
+                if (correctPieces.length === puzzlePieces.length) {
+                    puzzleSolved = true;
+                    document.getElementById('puzzle-text').textContent = 'Puzzle complete! Great job!';
+                    
+                    // Add celebration effect
+                    puzzlePieces.forEach(piece => {
+                        piece.classList.add('animate-bounce');
+                        setTimeout(() => piece.classList.remove('animate-bounce'), 1000);
+                    });
+                    
+                    // Change button text
+                    playPuzzleBtn.textContent = 'Play Again';
+                    playPuzzleBtn.disabled = false;
+                }
+            }
+            
+            function startPuzzleGame() {
+                puzzlePieces = [];
+                puzzleSolved = false;
+                createPuzzle();
+                playPuzzleBtn.textContent = 'Playing...';
+                playPuzzleBtn.disabled = true;
+            }
+            
+            playPuzzleBtn.addEventListener('click', function() {
+                if (this.textContent === 'Play Now' || this.textContent === 'Play Again') {
+                    startPuzzleGame();
+                }
+            });
+            
+            // Tapping Sequence Game
+            const tappingContainer = document.getElementById('tapping-container');
+            const tappingCircles = document.getElementById('tapping-circles');
+            const playTappingBtn = document.getElementById('play-tapping');
+            
+            let tappingSequence = [];
+            let currentTapIndex = 0;
+            let gameActive = false;
+            let sequenceSpeed = 1500; // ms
+            let score = 0;
+            
+            function createTappingCircles() {
+                // Clear existing circles
+                while (tappingCircles.firstChild) {
+                    tappingCircles.removeChild(tappingCircles.firstChild);
+                }
+                
+                // Create 6 circles in a pattern
+                const positions = [
+                    { top: '20%', left: '50%' },
+                    { top: '40%', left: '30%' },
+                    { top: '40%', left: '70%' },
+                    { top: '60%', left: '30%' },
+                    { top: '60%', left: '70%' },
+                    { top: '80%', left: '50%' }
+                ];
+                
+                for (let i = 0; i < positions.length; i++) {
+                    const circle = document.createElement('div');
+                    circle.className = 'tapping-circle absolute w-12 h-12 rounded-full bg-primary bg-opacity-30 border-2 border-primary opacity-0';
+                    circle.style.top = positions[i].top;
+                    circle.style.left = positions[i].left;
+                    circle.style.transform = 'translate(-50%, -50%)';
+                    circle.dataset.index = i;
+                    circle.addEventListener('click', handleCircleClick);
+                    tappingCircles.appendChild(circle);
+                }
+            }
+            
+            function handleCircleClick() {
+                if (!gameActive) return;
+                
+                const circleIndex = parseInt(this.dataset.index);
+                
+                // Check if tap is correct
+                if (circleIndex === tappingSequence[currentTapIndex]) {
+                    // Show correct feedback
+                    this.classList.add('bg-opacity-60');
+                    setTimeout(() => this.classList.remove('bg-opacity-60'), 200);
+                    
+                    // Play sound if possible
+                    playTapSound();
+                    
+                    currentTapIndex++;
+                    score++;
+                    
+                    // Check if sequence is complete
+                    if (currentTapIndex === tappingSequence.length) {
+                        // Level up
+                        currentTapIndex = 0;
+                        addToSequence();
+                        playSequence();
+                        
+                        // Increase speed slightly
+                        if (sequenceSpeed > 800) {
+                            sequenceSpeed -= 100;
+                        }
+                        
+                        // Update score
+                        document.getElementById('tapping-text').textContent = `Score: ${score} - Keep going!`;
+                    }
+                } else {
+                    // Game over
+                    gameActive = false;
+                    document.getElementById('tapping-text').textContent = `Game Over! Score: ${score} - Play Again`;
+                    playTappingBtn.textContent = 'Play Again';
+                    playTappingBtn.disabled = false;
+                    
+                    // Show incorrect feedback
+                    this.classList.add('bg-red-400', 'border-red-500');
+                    setTimeout(() => {
+                        this.classList.remove('bg-red-400', 'border-red-500');
+                    }, 500);
+                }
+            }
+            
+            function playTapSound() {
+                // Create a simple sound using Web Audio API
+                try {
+                    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    const oscillator = audioContext.createOscillator();
+                    const gainNode = audioContext.createGain();
+                    
+                    oscillator.type = 'sine';
+                    oscillator.frequency.value = 330; // A4 note
+                    gainNode.gain.value = 0.1;
+                    
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioContext.destination);
+                    
+                    oscillator.start();
+                    gainNode.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.2);
+                    setTimeout(() => oscillator.stop(), 200);
+                } catch (e) {
+                    // Fallback if Web Audio API is not supported
+                    console.log('Web Audio API not supported');
+                }
+            }
+            
+            function createRandomSequence() {
+                tappingSequence = [];
+                // Start with 3 taps
+                for (let i = 0; i < 3; i++) {
+                    tappingSequence.push(Math.floor(Math.random() * 6));
+                }
+            }
+            
+            function addToSequence() {
+                tappingSequence.push(Math.floor(Math.random() * 6));
+            }
+            
+            function playSequence() {
+                if (!gameActive) return;
+                
+                let index = 0;
+                const circles = document.querySelectorAll('.tapping-circle');
+                
+                // Hide all circles first
+                circles.forEach(circle => {
+                    circle.style.opacity = '0';
+                });
+                
+                const sequenceInterval = setInterval(() => {
+                    if (index > 0) {
+                        // Hide previous circle
+                        circles[tappingSequence[index - 1]].style.opacity = '0';
+                    }
+                    
+                    if (index < tappingSequence.length) {
+                        // Show current circle
+                        const currentCircle = circles[tappingSequence[index]];
+                        currentCircle.style.opacity = '1';
+                        currentCircle.style.transform = 'translate(-50%, -50%) scale(1.2)';
+                        
+                        // Play sound
+                        playTapSound();
+                        
+                        setTimeout(() => {
+                            currentCircle.style.transform = 'translate(-50%, -50%) scale(1)';
+                        }, 300);
+                        
+                        index++;
+                    } else {
+                        // Sequence complete, hide last circle and enable user input
+                        circles[tappingSequence[index - 1]].style.opacity = '0';
+                        clearInterval(sequenceInterval);
+                        document.getElementById('tapping-text').textContent = `Score: ${score} - Your turn!`;
+                    }
+                }, sequenceSpeed);
+            }
+            
+            function startTappingGame() {
+                gameActive = true;
+                currentTapIndex = 0;
+                score = 0;
+                sequenceSpeed = 1500;
+                createTappingCircles();
+                createRandomSequence();
+                
+                document.getElementById('tapping-text').textContent = 'Watch the sequence...';
+                playTappingBtn.textContent = 'Playing...';
+                playTappingBtn.disabled = true;
+                
+                // Start the game after a short delay
+                setTimeout(() => {
+                    playSequence();
+                }, 1000);
+            }
+            
+            playTappingBtn.addEventListener('click', function() {
+                if (this.textContent === 'Play Now' || this.textContent === 'Play Again') {
+                    startTappingGame();
+                }
+            });
+            
+            // Initialize game containers with default images
+            // Stress Ball
+            const stressBallImg = document.createElement('img');
+            stressBallImg.src = 'https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/e25cd98023f84ecc88841f1fcbe7d0a3~tplv-a9rns2rl98-image.image?rcl=20251110224457C46D5D245290874868EA&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1765377909&x-signature=aH1jFes5oiOnuMjMdKw4D6br2eU%3D';
+            stressBallImg.alt = 'Stress ball';
+            stressBallImg.className = 'w-32 h-32 object-contain transition-transform duration-200';
+            stressBallImg.id = 'stress-ball';
+            stressBallContainer.appendChild(stressBallImg);
+            
+            const stressBallText = document.createElement('div');
+            stressBallText.id = 'stress-ball-text';
+            stressBallText.className = 'absolute bottom-0 text-center w-full text-sm text-dark opacity-70';
+            stressBallText.textContent = 'Click and hold to squeeze';
+            stressBallContainer.appendChild(stressBallText);
+            
+            // Puzzle Game
+            const puzzleImg = document.createElement('img');
+            puzzleImg.src = 'https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/78c5f840cbd74560969f57e6edd65b51~tplv-a9rns2rl98-image.image?rcl=20251110224457C46D5D245290874868EA&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1765377909&x-signature=DS0yHyu8r9eJuCueyave45SnBls%3D';
+            puzzleImg.alt = 'Puzzle pieces';
+            puzzleImg.className = 'w-48 h-48 object-contain';
+            puzzleImg.id = 'puzzle-image';
+            puzzleContainer.appendChild(puzzleImg);
+            
+            const puzzleText = document.createElement('div');
+            puzzleText.id = 'puzzle-text';
+            puzzleText.className = 'absolute bottom-0 text-center w-full text-sm text-dark opacity-70';
+            puzzleText.textContent = 'Drag pieces to complete';
+            puzzleContainer.appendChild(puzzleText);
+            
+            // Tapping Game
+            const tappingBg = document.createElement('img');
+            tappingBg.src = 'https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/0714047b869f4c5baf47c3ab7edebc93~tplv-a9rns2rl98-image.image?rcl=20251110224457C46D5D245290874868EA&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1765377912&x-signature=gnw3WwOrdv6ftw4W1G%2BOM1eL1W4%3D';
+            tappingBg.alt = 'Tapping sequence';
+            tappingBg.className = 'w-full h-full object-cover rounded-lg';
+            tappingBg.id = 'tapping-background';
+            tappingContainer.appendChild(tappingBg);
+            
+            const tappingCirclesContainer = document.createElement('div');
+            tappingCirclesContainer.id = 'tapping-circles';
+            tappingCirclesContainer.className = 'absolute inset-0 flex items-center justify-center';
+            tappingContainer.appendChild(tappingCirclesContainer);
+            
+            const tappingText = document.createElement('div');
+            tappingText.id = 'tapping-text';
+            tappingText.className = 'absolute bottom-0 text-center w-full text-sm text-white';
+            tappingText.textContent = 'Follow the sequence';
+            tappingContainer.appendChild(tappingText);
+        });
+    </script>
+
+
+</body></html>

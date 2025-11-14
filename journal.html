@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Here2Hear | Mood Tracking & Journaling</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500;600;700&family=Alegreya+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#8A9A5B', // Sage green
+                        secondary: '#F5F5DC', // Warm beige
+                        tertiary: '#E5E4E2', // Light gray
+                        accent: '#A8CD9F', // Soft mint
+                        dark: '#3E4C4A', // Deep teal
+                        light: '#F8F8F8', // Off white
+                        // Mood colors
+                        happy: '#FFD166',
+                        sad: '#8D99AE',
+                        anxious: '#EF476F',
+                        calm: '#06D6A0',
+                        energetic: '#FF9F1C',
+                        tired: '#6B7280',
+                    },
+                    fontFamily: {
+                        sans: ['Alegreya Sans', 'sans-serif'],
+                        serif: ['Alegreya', 'serif'],
+                    },
+                    animation: {
+                        'bounce-slow': 'bounce 2s infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .font-heading {
+                font-family: 'Alegreya', serif;
+            }
+            .font-body {
+                font-family: 'Alegreya Sans', sans-serif;
+            }
+            .bg-gradient-primary {
+                background: linear-gradient(135deg, #8A9A5B 0%, #A8CD9F 100%);
+            }
+            .mood-icon {
+                transition: all 0.3s ease;
+                cursor: pointer;
+            }
+            .mood-icon:hover {
+                transform: scale(1.2);
+            }
+            .mood-icon.active {
+                transform: scale(1.2);
+                filter: none;
+            }
+            .mood-icon.inactive {
+                filter: grayscale(100%);
+                opacity: 0.7;
+            }
+            .journal-content {
+                min-height: 200px;
+                border: 1px solid #E5E4E2;
+                border-radius: 0.5rem;
+                padding: 1rem;
+                outline: none;
+            }
+            .toolbar-button {
+                @apply p-2 rounded-md hover:bg-gray-100 transition-all;
+            }
+            .toolbar-button.active {
+                @apply bg-gray-100;
+            }
+            .journal-card {
+                @apply bg-white rounded-lg shadow-md p-6 mb-6 transition-all duration-300;
+            }
+            .journal-card:hover {
+                @apply shadow-lg transform -translate-y-1;
+            }
+            .fade-in {
+                animation: fadeIn 0.5s ease-in-out;
+            }
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(10px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+        }
+    </style>
+</head>
+<body class="bg-light font-body text-dark">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-soft sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="w-10 h-10 rounded-full bg-gradient-primary flex items-center justify-center">
+                    <i class="fa fa-heart-o text-white text-xl"></i>
+                </div>
+                <span class="text-2xl font-bold text-primary font-heading">Here2Hear</span>
+            </div>
+
+            <!-- Desktop Navigation -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="index.html" class="text-dark hover:text-primary transition-all-300">Home</a>
+                <a href="journal.html" class="text-primary font-medium transition-all-300">Mood Tracking</a>
+                <a href="index.html#modules" class="text-dark hover:text-primary transition-all-300">Modules</a>
+                <a href="forum.html" class="text-dark hover:text-primary transition-all-300">Peer Forum</a>
+                <a href="resources.html" class="text-dark hover:text-primary transition-all-300">Resources</a>
+                <a href="index.html#dashboard" class="text-dark hover:text-primary transition-all-300">Dashboard</a>
+            </div>
+
+            <!-- Mobile Navigation Toggle -->
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-dark hover:text-primary focus:outline-none">
+                    <i class="fa fa-bars text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Auth Buttons -->
+            <div class="hidden md:flex items-center space-x-4">
+                <button class="px-4 py-2 rounded-md text-primary border border-primary hover:bg-primary hover:text-white transition-all-300">Login</button>
+                <button class="px-4 py-2 rounded-md bg-primary text-white hover:bg-opacity-90 transition-all-300">Sign Up</button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t border-tertiary">
+            <div class="container mx-auto px-4 py-2 flex flex-col space-y-3">
+                <a href="index.html" class="py-2 text-dark hover:text-primary transition-all-300">Home</a>
+                <a href="journal.html" class="py-2 text-primary font-medium transition-all-300">Mood Tracking</a>
+                <a href="index.html#modules" class="py-2 text-dark hover:text-primary transition-all-300">Modules</a>
+                <a href="forum.html" class="py-2 text-dark hover:text-primary transition-all-300">Peer Forum</a>
+                <a href="resources.html" class="py-2 text-dark hover:text-primary transition-all-300">Resources</a>
+                <a href="index.html#dashboard" class="py-2 text-dark hover:text-primary transition-all-300">Dashboard</a>
+                <div class="flex space-x-4 py-2">
+                    <button class="flex-1 px-4 py-2 rounded-md text-primary border border-primary hover:bg-primary hover:text-white transition-all-300">Login</button>
+                    <button class="flex-1 px-4 py-2 rounded-md bg-primary text-white hover:bg-opacity-90 transition-all-300">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="py-12 px-4 bg-secondary bg-opacity-30 mb-12">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-6 text-dark font-heading">Mood Tracking & <span class="text-primary">Journaling</span></h1>
+            <p class="text-lg mb-8">Record your thoughts, track your mood, and reflect on your journey towards better mental well-being.</p>
+            <div class="flex justify-center">
+                <div class="bg-white p-1 rounded-full shadow-md">
+                    <button id="new-journal-btn" class="px-6 py-2 rounded-full bg-primary text-white font-medium hover:bg-opacity-90 transition-all">
+                        <i class="fa fa-plus mr-2"></i>New Journal Entry
+                    </button>
+                    <button id="view-history-btn" class="px-6 py-2 rounded-full text-primary hover:bg-gray-100 transition-all">
+                        <i class="fa fa-history mr-2"></i>View History
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 max-w-4xl mb-12">
+        <!-- New Journal Entry Section -->
+        <section id="new-journal-section" class="bg-white rounded-lg shadow-md p-6 mb-8 fade-in">
+            <h2 class="text-2xl font-bold mb-6 font-heading">Today's Reflection</h2>
+            
+            <!-- Date Display -->
+            <div class="mb-6">
+                <p class="text-gray-500" id="current-date"></p>
+            </div>
+            
+            <!-- Mood Selection -->
+            <div class="mb-8">
+                <h3 class="text-lg font-semibold mb-4">How are you feeling today?</h3>
+                <div class="flex flex-wrap gap-6 justify-center">
+                    <div class="mood-icon inactive" data-mood="happy">
+                        <div class="w-16 h-16 rounded-full bg-happy flex items-center justify-center mx-auto mb-2">
+                            <i class="fa fa-smile-o text-3xl text-white"></i>
+                        </div>
+                        <p class="text-center">Happy</p>
+                    </div>
+                    <div class="mood-icon inactive" data-mood="sad">
+                        <div class="w-16 h-16 rounded-full bg-sad flex items-center justify-center mx-auto mb-2">
+                            <i class="fa fa-frown-o text-3xl text-white"></i>
+                        </div>
+                        <p class="text-center">Sad</p>
+                    </div>
+                    <div class="mood-icon inactive" data-mood="anxious">
+                        <div class="w-16 h-16 rounded-full bg-anxious flex items-center justify-center mx-auto mb-2">
+                            <i class="fa fa-meh-o text-3xl text-white"></i>
+                        </div>
+                        <p class="text-center">Anxious</p>
+                    </div>
+                    <div class="mood-icon inactive" data-mood="calm">
+                        <div class="w-16 h-16 rounded-full bg-calm flex items-center justify-center mx-auto mb-2">
+                            <i class="fa fa-heart-o text-3xl text-white"></i>
+                        </div>
+                        <p class="text-center">Calm</p>
+                    </div>
+                    <div class="mood-icon inactive" data-mood="energetic">
+                        <div class="w-16 h-16 rounded-full bg-energetic flex items-center justify-center mx-auto mb-2">
+                            <i class="fa fa-bolt text-3xl text-white"></i>
+                        </div>
+                        <p class="text-center">Energetic</p>
+                    </div>
+                    <div class="mood-icon inactive" data-mood="tired">
+                        <div class="w-16 h-16 rounded-full bg-tired flex items-center justify-center mx-auto mb-2">
+                            <i class="fa fa-bed text-3xl text-white"></i>
+                        </div>
+                        <p class="text-center">Tired</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Rich Text Editor -->
+            <div class="mb-8">
+                <div class="bg-gray-100 p-2 rounded-t-lg flex flex-wrap gap-2">
+                    <button class="toolbar-button" data-command="bold" title="Bold">
+                        <i class="fa fa-bold"></i>
+                    </button>
+                    <button class="toolbar-button" data-command="italic" title="Italic">
+                        <i class="fa fa-italic"></i>
+                    </button>
+                    <button class="toolbar-button" data-command="underline" title="Underline">
+                        <i class="fa fa-underline"></i>
+                    </button>
+                    <span class="border-r border-gray-300 h-8 mx-1"></span>
+                    <button class="toolbar-button" data-command="formatBlock" data-value="<h1>" title="Heading 1">
+                        <i class="fa fa-header"></i>1
+                    </button>
+                    <button class="toolbar-button" data-command="formatBlock" data-value="<h2>" title="Heading 2">
+                        <i class="fa fa-header"></i>2
+                    </button>
+                    <span class="border-r border-gray-300 h-8 mx-1"></span>
+                    <button class="toolbar-button" data-command="justifyLeft" title="Align Left">
+                        <i class="fa fa-align-left"></i>
+                    </button>
+                    <button class="toolbar-button" data-command="justifyCenter" title="Align Center">
+                        <i class="fa fa-align-center"></i>
+                    </button>
+                    <button class="toolbar-button" data-command="justifyRight" title="Align Right">
+                        <i class="fa fa-align-right"></i>
+                    </button>
+                    <span class="border-r border-gray-300 h-8 mx-1"></span>
+                    <button class="toolbar-button" data-command="insertUnorderedList" title="Bullet List">
+                        <i class="fa fa-list-ul"></i>
+                    </button>
+                    <button class="toolbar-button" data-command="insertOrderedList" title="Numbered List">
+                        <i class="fa fa-list-ol"></i>
+                    </button>
+                    <span class="border-r border-gray-300 h-8 mx-1"></span>
+                    <button class="toolbar-button" data-command="createLink" title="Insert Link">
+                        <i class="fa fa-link"></i>
+                    </button>
+                    <button class="toolbar-button" data-command="insertImage" title="Insert Image">
+                        <i class="fa fa-image"></i>
+                    </button>
+                    <span class="border-r border-gray-300 h-8 mx-1"></span>
+                    <button class="toolbar-button" data-command="undo" title="Undo">
+                        <i class="fa fa-undo"></i>
+                    </button>
+                    <button class="toolbar-button" data-command="redo" title="Redo">
+                        <i class="fa fa-repeat"></i>
+                    </button>
+                </div>
+                <div id="journal-content" class="journal-content bg-white rounded-b-lg" contenteditable="true">
+                    <p>Start writing your thoughts here...</p>
+                </div>
+            </div>
+            
+            <!-- Save Button -->
+            <div class="text-center">
+                <button id="save-journal-btn" class="px-8 py-3 rounded-md bg-primary text-white font-medium hover:bg-opacity-90 transition-all flex items-center mx-auto">
+                    <i class="fa fa-save mr-2"></i>Save to Local
+                </button>
+            </div>
+        </section>
+        
+        <!-- Journal History Section -->
+        <section id="journal-history-section" class="hidden">
+            <h2 class="text-2xl font-bold mb-6 font-heading">Your Journal History</h2>
+            
+            <!-- Search and Filter -->
+            <div class="flex flex-wrap gap-4 mb-8">
+                <div class="relative flex-grow">
+                    <input type="text" id="search-journals" placeholder="Search your journal entries..." class="w-full pl-10 pr-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                    <i class="fa fa-search absolute left-3 top-3 text-gray-400"></i>
+                </div>
+                <select id="filter-moods" class="px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                    <option value="all">All Moods</option>
+                    <option value="happy">Happy</option>
+                    <option value="sad">Sad</option>
+                    <option value="anxious">Anxious</option>
+                    <option value="calm">Calm</option>
+                    <option value="energetic">Energetic</option>
+                    <option value="tired">Tired</option>
+                </select>
+            </div>
+            
+            <!-- Journal Entries -->
+            <div id="journal-entries" class="space-y-6">
+                <!-- Journal entries will be dynamically loaded here -->
+            </div>
+            
+            <!-- No Entries Message -->
+            <div id="no-entries-message" class="text-center py-12">
+                <div class="w-24 h-24 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-4">
+                    <i class="fa fa-book text-4xl text-gray-400"></i>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">No journal entries yet</h3>
+                <p class="text-gray-500 mb-6">Start writing to track your thoughts and feelings</p>
+                <button id="start-journal-btn" class="px-6 py-2 rounded-md bg-primary text-white font-medium hover:bg-opacity-90 transition-all">
+                    <i class="fa fa-plus mr-2"></i>Create Your First Entry
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Mood Trends Section -->
+    <section class="py-12 px-4 bg-secondary bg-opacity-30 mb-12">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-2xl font-bold mb-8 text-center font-heading">Your Mood Trends</h2>
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <canvas id="mood-chart" height="250"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12 px-4">
+        <div class="max-w-4xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center">
+                            <i class="fa fa-heart-o text-primary text-xl"></i>
+                        </div>
+                        <span class="text-2xl font-bold font-heading">Here2Hear</span>
+                    </div>
+                    <p class="text-gray-400">Supporting teachers' mental well-being through accessible resources and community support.</p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white transition-all">Home</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-all">About Us</a></li>
+                        <li><a href="index.html#modules" class="text-gray-400 hover:text-white transition-all">Features</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-all">Blog</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-all">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Resources</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-all">Help Center</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-all">Privacy Policy</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-all">Terms of Service</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-all">FAQs</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Connect With Us</h3>
+                    <div class="flex space-x-4 mb-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center hover:bg-primary transition-all">
+                            <i class="fa fa-facebook"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center hover:bg-primary transition-all">
+                            <i class="fa fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center hover:bg-primary transition-all">
+                            <i class="fa fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center hover:bg-primary transition-all">
+                            <i class="fa fa-linkedin"></i>
+                        </a>
+                    </div>
+                    <p class="text-gray-400">Sign up for our newsletter</p>
+                    <div class="flex mt-2">
+                        <input type="email" placeholder="Your email" class="px-4 py-2 rounded-l-md focus:outline-none flex-grow">
+                        <button class="bg-primary text-white px-4 py-2 rounded-r-md hover:bg-opacity-90 transition-all">
+                            <i class="fa fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 Here2Hear. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notification Toast -->
+    <div id="notification" class="fixed bottom-6 right-6 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 flex items-center">
+        <i class="fa fa-check-circle mr-2"></i>
+        <span id="notification-message">Journal entry saved successfully!</span>
+    </div>
+
+    <script>
+        // DOM Elements
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const newJournalBtn = document.getElementById('new-journal-btn');
+        const viewHistoryBtn = document.getElementById('view-history-btn');
+        const newJournalSection = document.getElementById('new-journal-section');
+        const journalHistorySection = document.getElementById('journal-history-section');
+        const saveJournalBtn = document.getElementById('save-journal-btn');
+        const journalContent = document.getElementById('journal-content');
+        const moodIcons = document.querySelectorAll('.mood-icon');
+        const currentDateElement = document.getElementById('current-date');
+        const journalEntriesContainer = document.getElementById('journal-entries');
+        const noEntriesMessage = document.getElementById('no-entries-message');
+        const startJournalBtn = document.getElementById('start-journal-btn');
+        const searchJournalsInput = document.getElementById('search-journals');
+        const filterMoodsSelect = document.getElementById('filter-moods');
+        const notification = document.getElementById('notification');
+        const notificationMessage = document.getElementById('notification-message');
+        const toolbarButtons = document.querySelectorAll('.toolbar-button');
+        
+        // Current date
+        const today = new Date();
+        const options = { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' };
+        currentDateElement.textContent = today.toLocaleDateString('en-US', options);
+        
+        // Mobile menu toggle
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Section navigation
+        newJournalBtn.addEventListener('click', () => {
+            newJournalSection.classList.remove('hidden');
+            journalHistorySection.classList.add('hidden');
+            newJournalBtn.classList.add('bg-primary', 'text-white');
+            newJournalBtn.classList.remove('text-primary', 'hover:bg-gray-100');
+            viewHistoryBtn.classList.remove('bg-primary', 'text-white');
+            viewHistoryBtn.classList.add('text-primary', 'hover:bg-gray-100');
+            newJournalSection.classList.add('fade-in');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        
+        viewHistoryBtn.addEventListener('click', () => {
+            journalHistorySection.classList.remove('hidden');
+            newJournalSection.classList.add('hidden');
+            viewHistoryBtn.classList.add('bg-primary', 'text-white');
+            viewHistoryBtn.classList.remove('text-primary', 'hover:bg-gray-100');
+            newJournalBtn.classList.remove('bg-primary', 'text-white');
+            newJournalBtn.classList.add('text-primary', 'hover:bg-gray-100');
+            journalHistorySection.classList.add('fade-in');
+            loadJournalEntries();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        
+        startJournalBtn.addEventListener('click', () => {
+            newJournalBtn.click();
+        });
+        
+        // Mood selection
+        moodIcons.forEach(icon => {
+            icon.addEventListener('click', () => {
+                // Remove active class from all icons
+                moodIcons.forEach(i => {
+                    i.classList.remove('active');
+                    i.classList.add('inactive');
+                });
+                
+                // Add active class to clicked icon
+                icon.classList.remove('inactive');
+                icon.classList.add('active');
+            });
+        });
+        
+        // Rich text editor
+        toolbarButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const command = button.getAttribute('data-command');
+                const value = button.getAttribute('data-value');
+                
+                if (command === 'createLink') {
+                    const url = prompt('Enter the URL:');
+                    if (url) {
+                        document.execCommand(command, false, url);
+                    }
+                } else if (command === 'insertImage') {
+                    const url = prompt('Enter the image URL:');
+                    if (url) {
+                        document.execCommand(command, false, url);
+                    }
+                } else {
+                    document.execCommand(command, false, value);
+                }
+                
+                // Toggle active state for toggleable buttons
+                if (['bold', 'italic', 'underline', 'justifyLeft', 'justifyCenter', 'justifyRight', 'insertUnorderedList', 'insertOrderedList'].includes(command)) {
+                    button.classList.toggle('active');
+                }
+                
+                journalContent.focus();
+            });
+        });
+        
+        // Journal data storage
+        let journals = JSON.parse(localStorage.getItem('here2hear_journals')) || [];
+        
+        // Save journal entry
+        saveJournalBtn.addEventListener('click', () => {
+            const content = journalContent.innerHTML.trim();
+            const activeMood = document.querySelector('.mood-icon.active');
+            
+            if (!content || content === '<p>Start writing your thoughts here...</p>') {
+                showNotification('Please write something before saving.', 'error');
+                return;
+            }
+            
+            if (!activeMood) {
+                showNotification('Please select your mood before saving.', 'error');
+                return;
+            }
+            
+            const mood = activeMood.getAttribute('data-mood');
+            const moodText = activeMood.querySelector('p').textContent;
+            
+            const journalEntry = {
+                id: Date.now(),
+                date: today.toISOString(),
+                content: content,
+                mood: mood,
+                moodText: moodText,
+                timestamp: Date.now()
+            };
+            
+            journals.unshift(journalEntry); // Add to beginning of array
+            localStorage.setItem('here2hear_journals', JSON.stringify(journals));
+            
+            // Reset form
+            journalContent.innerHTML = '<p>Start writing your thoughts here...</p>';
+            moodIcons.forEach(icon => {
+                icon.classList.remove('active');
+                icon.classList.add('inactive');
+            });
+            
+            showNotification('Journal entry saved successfully!', 'success');
+            updateMoodChart();
+        });
+        
+        // Show notification
+        function showNotification(message, type = 'success') {
+            notificationMessage.textContent = message;
+            
+            if (type === 'error') {
+                notification.classList.remove('bg-green-500');
+                notification.classList.add('bg-red-500');
+            } else {
+                notification.classList.remove('bg-red-500');
+                notification.classList.add('bg-green-500');
+            }
+            
+            notification.classList.remove('translate-y-20', 'opacity-0');
+            
+            setTimeout(() => {
+                notification.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+        
+        // Load journal entries
+        function loadJournalEntries() {
+            const searchTerm = searchJournalsInput.value.toLowerCase();
+            const filterMood = filterMoodsSelect.value;
+            
+            // Filter entries based on search and mood
+            const filteredEntries = journals.filter(entry => {
+                const matchesSearch = entry.content.toLowerCase().includes(searchTerm) || 
+                                     entry.moodText.toLowerCase().includes(searchTerm);
+                const matchesMood = filterMood === 'all' || entry.mood === filterMood;
+                
+                return matchesSearch && matchesMood;
+            });
+            
+            // Clear container
+            journalEntriesContainer.innerHTML = '';
+            
+            if (filteredEntries.length === 0) {
+                noEntriesMessage.classList.remove('hidden');
+                return;
+            }
+            
+            noEntriesMessage.classList.add('hidden');
+            
+            // Add entries to container
+            filteredEntries.forEach(entry => {
+                const entryDate = new Date(entry.date);
+                const formattedDate = entryDate.toLocaleDateString('en-US', options);
+                
+                const journalCard = document.createElement('div');
+                journalCard.className = 'journal-card';
+                journalCard.innerHTML = `
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-lg font-semibold">${formattedDate}</h3>
+                        <div class="flex items-center">
+                            <span class="inline-block w-3 h-3 rounded-full bg-${entry.mood} mr-2"></span>
+                            <span>${entry.moodText}</span>
+                        </div>
+                    </div>
+                    <div class="prose max-w-none mb-4">
+                        ${entry.content}
+                    </div>
+                    <div class="flex justify-end">
+                        <button class="delete-journal-btn text-gray-400 hover:text-red-500 transition-all" data-id="${entry.id}">
+                            <i class="fa fa-trash-o mr-1"></i> Delete
+                        </button>
+                    </div>
+                `;
+                
+                journalEntriesContainer.appendChild(journalCard);
+                
+                // Add delete event listener
+                const deleteBtn = journalCard.querySelector('.delete-journal-btn');
+                deleteBtn.addEventListener('click', () => {
+                    if (confirm('Are you sure you want to delete this journal entry?')) {
+                        journals = journals.filter(j => j.id !== entry.id);
+                        localStorage.setItem('here2hear_journals', JSON.stringify(journals));
+                        loadJournalEntries();
+                        updateMoodChart();
+                        showNotification('Journal entry deleted.');
+                    }
+                });
+            });
+        }
+        
+        // Search and filter functionality
+        searchJournalsInput.addEventListener('input', loadJournalEntries);
+        filterMoodsSelect.addEventListener('change', loadJournalEntries);
+        
+        // Initialize mood chart
+        let moodChart;
+        
+        function initMoodChart() {
+            const ctx = document.getElementById('mood-chart').getContext('2d');
+            
+            // Get mood data for the last 7 days
+            const moodData = getMoodDataForChart();
+            
+            moodChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: moodData.labels,
+                    datasets: [{
+                        label: 'Mood',
+                        data: moodData.data,
+                        backgroundColor: 'rgba(138, 154, 91, 0.2)',
+                        borderColor: '#8A9A5B',
+                        borderWidth: 2,
+                        tension: 0.4,
+                        pointBackgroundColor: moodData.colors,
+                        pointRadius: 6,
+                        pointHoverRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 5,
+                            ticks: {
+                                stepSize: 1,
+                                callback: function(value) {
+                                    const moodLabels = ['', 'Tired', 'Sad', 'Anxious', 'Calm', 'Happy', 'Energetic'];
+                                    return moodLabels[value];
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const moodLabels = ['', 'Tired', 'Sad', 'Anxious', 'Calm', 'Happy', 'Energetic'];
+                                    return `Mood: ${moodLabels[context.raw]}`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        function getMoodDataForChart() {
+            const labels = [];
+            const data = [];
+            const colors = [];
+            
+            // Mood values for chart (1-6 scale)
+            const moodValues = {
+                tired: 1,
+                sad: 2,
+                anxious: 3,
+                calm: 4,
+                happy: 5,
+                energetic: 6
+            };
+            
+            // Mood colors for chart points
+            const moodColors = {
+                tired: '#6B7280',
+                sad: '#8D99AE',
+                anxious: '#EF476F',
+                calm: '#06D6A0',
+                happy: '#FFD166',
+                energetic: '#FF9F1C'
+            };
+            
+            // Get last 7 days
+            for (let i = 6; i >= 0; i--) {
+                const date = new Date();
+                date.setDate(today.getDate() - i);
+                
+                const dateStr = date.toISOString().split('T')[0];
+                const formattedDate = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+                
+                labels.push(formattedDate);
+                
+                // Find journal entry for this date
+                const entry = journals.find(j => j.date.split('T')[0] === dateStr);
+                
+                if (entry) {
+                    data.push(moodValues[entry.mood] || 3); // Default to anxious if mood not found
+                    colors.push(moodColors[entry.mood] || '#EF476F');
+                } else {
+                    data.push(null); // No entry for this date
+                    colors.push('#CCCCCC');
+                }
+            }
+            
+            return { labels, data, colors };
+        }
+        
+        function updateMoodChart() {
+            if (moodChart) {
+                const moodData = getMoodDataForChart();
+                
+                moodChart.data.labels = moodData.labels;
+                moodChart.data.datasets[0].data = moodData.data;
+                moodChart.data.datasets[0].pointBackgroundColor = moodData.colors;
+                
+                moodChart.update();
+            }
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize mood chart
+            initMoodChart();
+            
+            // Set default content
+            if (journalContent.innerHTML.trim() === '') {
+                journalContent.innerHTML = '<p>Start writing your thoughts here...</p>';
+            }
+            
+            // Add focus event to clear placeholder text
+            journalContent.addEventListener('focus', () => {
+                if (journalContent.innerHTML === '<p>Start writing your thoughts here...</p>') {
+                    journalContent.innerHTML = '';
+                }
+            });
+            
+            // Add blur event to restore placeholder text if empty
+            journalContent.addEventListener('blur', () => {
+                if (journalContent.innerHTML.trim() === '') {
+                    journalContent.innerHTML = '<p>Start writing your thoughts here...</p>';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

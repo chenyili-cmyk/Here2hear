@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DASS Mental Health Assessment | Here2Hear</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500;600;700&family=Alegreya+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#8A9A5B',
+                        secondary: '#F5F5DC',
+                        tertiary: '#E5E4E2',
+                        'primary-light': '#A8CD9F',
+                        'primary-dark': '#6D7B4A',
+                        'text-dark': '#333333',
+                        'text-light': '#FFFFFF',
+                    },
+                    fontFamily: {
+                        sans: ['Alegreya Sans', 'sans-serif'],
+                        heading: ['Alegreya', 'serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px rgba(0, 0, 0, 0.05)',
+                        'medium': '0 6px 30px rgba(0, 0, 0, 0.1)',
+                    },
+                    backgroundImage: {
+                        'gradient-primary': 'linear-gradient(135deg, #8A9A5B 0%, #A8CD9F 100%)',
+                    },
+                    transitionProperty: {
+                        'all-300': 'all 0.3s ease',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            }
+            .transition-all-300 {
+                transition: all 0.3s ease;
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            }
+            .progress-bar {
+                transition: width 1s ease-in-out;
+            }
+        }
+    </style>
+</head>
+<body class="bg-tertiary bg-opacity-30 font-sans text-text-dark">
+    <!-- Header -->
+    <header class="bg-white shadow-soft sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center">
+                        <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center mr-3">
+                            <i class="fa fa-heart-o text-white text-xl"></i>
+                        </div>
+                        <h1 class="text-2xl font-bold font-heading text-primary">Here2Hear</h1>
+                    </a>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="index.html#home" class="text-text-dark opacity-80 hover:opacity-100 transition-all-300">Home</a>
+                    <a href="index.html#features" class="text-text-dark opacity-80 hover:opacity-100 transition-all-300">Features</a>
+                    <a href="index.html#about" class="text-text-dark opacity-80 hover:opacity-100 transition-all-300">About</a>
+                    <a href="resources.html" class="text-text-dark opacity-80 hover:opacity-100 transition-all-300">Resources</a>
+                    <a href="index.html#contact" class="text-text-dark opacity-80 hover:opacity-100 transition-all-300">Contact</a>
+                    <div class="ml-4">
+                        <button class="px-6 py-2 rounded-md bg-primary text-white hover:bg-opacity-90 transition-all-300">Login</button>
+                    </div>
+                </nav>
+                
+                <!-- Mobile Navigation Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-text-dark focus:outline-none">
+                        <i class="fa fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Navigation Menu -->
+            <div id="mobile-menu" class="md:hidden hidden pb-4">
+                <nav class="flex flex-col space-y-4">
+                    <a href="index.html#home" class="text-text-dark opacity-80 hover:opacity-100 transition-all-300">Home</a>
+                    <a href="index.html#features" class="text-text-dark opacity-80 hover:opacity-100 transition-all-300">Features</a>
+                    <a href="index.html#about" class="text-text-dark opacity-80 hover:opacity-100 transition-all-300">About</a>
+                    <a href="resources.html" class="text-text-dark opacity-80 hover:opacity-100 transition-all-300">Resources</a>
+                    <a href="index.html#contact" class="text-text-dark opacity-80 hover:opacity-100 transition-all-300">Contact</a>
+                    <button class="px-6 py-2 rounded-md bg-primary text-white hover:bg-opacity-90 transition-all-300 w-full">Login</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Page Header -->
+        <section class="py-12 bg-gradient-primary text-white">
+            <div class="container mx-auto px-4 text-center">
+                <h1 class="text-4xl font-bold mb-4 font-heading">DASS Mental Health Assessment</h1>
+                <p class="text-lg max-w-2xl mx-auto opacity-90">Depression, Anxiety, and Stress Scales Assessment</p>
+            </div>
+        </section>
+        
+        <!-- Assessment Introduction -->
+        <section class="py-12 bg-white">
+            <div class="container mx-auto px-4 max-w-4xl">
+                <div class="bg-secondary bg-opacity-50 rounded-xl p-8 shadow-soft">
+                    <h2 class="text-2xl font-bold mb-6 font-heading">About This Assessment</h2>
+                    <p class="mb-4">The Depression, Anxiety, and Stress Scales (DASS) is a set of three self-report scales designed to measure the emotional states of depression, anxiety, and stress. This short version (DASS-21) consists of 21 questions that take approximately 5-10 minutes to complete.</p>
+                    
+                    <h3 class="text-xl font-semibold mb-3 font-heading">Instructions</h3>
+                    <p class="mb-4">Please read each statement carefully and select the option that best represents how much the statement applied to you over the past week. There are no right or wrong answers. Do not spend too much time on any one statement.</p>
+                    
+                    <div class="bg-white rounded-lg p-4 mb-6 border border-tertiary">
+                        <h4 class="font-semibold mb-2">Response Options:</h4>
+                        <ul class="list-disc list-inside space-y-1 text-sm">
+                            <li><strong>0</strong> - Did not apply to me at all</li>
+                            <li><strong>1</strong> - Applied to me to some degree, or some of the time</li>
+                            <li><strong>2</strong> - Applied to me to a considerable degree, or a good part of the time</li>
+                            <li><strong>3</strong> - Applied to me very much, or most of the time</li>
+                        </ul>
+                    </div>
+                    
+                    <p class="text-sm italic text-text-dark opacity-70">This assessment is for informational purposes only and should not be used as a substitute for professional medical advice, diagnosis, or treatment. If you are experiencing severe symptoms, please consult a mental health professional.</p>
+                    
+                    <div class="mt-8 text-center">
+                        <button id="start-assessment" class="px-8 py-3 rounded-md bg-primary text-white text-lg font-medium hover:bg-opacity-90 transition-all-300 shadow-soft">Start Assessment</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Assessment Questions -->
+        <section id="assessment-questions" class="py-12 bg-tertiary bg-opacity-30 hidden">
+            <div class="container mx-auto px-4 max-w-4xl">
+                <div class="bg-white rounded-xl shadow-soft overflow-hidden">
+                    <!-- Progress Bar -->
+                    <div class="bg-tertiary p-4">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-sm font-medium" id="question-progress">Question 1 of 21</span>
+                            <span class="text-sm font-medium" id="time-remaining">Time Remaining: 10:00</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                            <div id="progress-bar" class="bg-primary h-2.5 rounded-full progress-bar" style="width: 4.76%"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Question Container -->
+                    <div class="p-8">
+                        <div id="question-container">
+                            <h2 class="text-2xl font-bold mb-6 font-heading" id="question-text">1. I found it hard to wind down</h2>
+                            
+                            <div class="space-y-3" id="response-options">
+                                <div class="flex items-center">
+                                    <input type="radio" id="option-0" name="response" value="0" class="w-5 h-5 text-primary focus:ring-primary">
+                                    <label for="option-0" class="ml-3 text-lg">Did not apply to me at all</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="radio" id="option-1" name="response" value="1" class="w-5 h-5 text-primary focus:ring-primary">
+                                    <label for="option-1" class="ml-3 text-lg">Applied to me to some degree, or some of the time</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="radio" id="option-2" name="response" value="2" class="w-5 h-5 text-primary focus:ring-primary">
+                                    <label for="option-2" class="ml-3 text-lg">Applied to me to a considerable degree, or a good part of the time</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="radio" id="option-3" name="response" value="3" class="w-5 h-5 text-primary focus:ring-primary">
+                                    <label for="option-3" class="ml-3 text-lg">Applied to me very much, or most of the time</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8 flex justify-between">
+                            <button id="prev-question" class="px-6 py-2 rounded-md border border-primary text-primary hover:bg-primary hover:text-white transition-all-300 disabled:opacity-50 disabled:cursor-not-allowed" disabled>Previous</button>
+                            <button id="next-question" class="px-6 py-2 rounded-md bg-primary text-white hover:bg-opacity-90 transition-all-300">Next</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Results Section -->
+        <section id="assessment-results" class="py-12 bg-white hidden">
+            <div class="container mx-auto px-4 max-w-4xl">
+                <div class="bg-secondary bg-opacity-50 rounded-xl p-8 shadow-soft">
+                    <h2 class="text-2xl font-bold mb-6 font-heading text-center">Your Assessment Results</h2>
+                    
+                    <div class="mb-8">
+                        <p class="text-center mb-6">Based on your responses, here are your results for each category:</p>
+                        
+                        <!-- Results Chart -->
+                        <div class="bg-white rounded-lg p-4 shadow-soft mb-8">
+                            <canvas id="results-chart" height="300"></canvas>
+                        </div>
+                        
+                        <!-- Results Breakdown -->
+                        <div class="space-y-6">
+                            <!-- Depression Results -->
+                            <div>
+                                <h3 class="text-xl font-semibold mb-3 font-heading flex items-center">
+                                    <span class="w-4 h-4 rounded-full bg-blue-500 mr-2"></span>
+                                    Depression
+                                </h3>
+                                <div class="w-full bg-gray-200 rounded-full h-4 mb-2">
+                                    <div id="depression-bar" class="bg-blue-500 h-4 rounded-full progress-bar" style="width: 0%"></div>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm font-medium" id="depression-score">0%</span>
+                                    <span class="text-sm font-medium" id="depression-level">Minimal</span>
+                                </div>
+                                <p class="mt-2 text-sm text-text-dark opacity-80" id="depression-description">You are experiencing minimal to no depressive symptoms.</p>
+                            </div>
+                            
+                            <!-- Anxiety Results -->
+                            <div>
+                                <h3 class="text-xl font-semibold mb-3 font-heading flex items-center">
+                                    <span class="w-4 h-4 rounded-full bg-red-500 mr-2"></span>
+                                    Anxiety
+                                </h3>
+                                <div class="w-full bg-gray-200 rounded-full h-4 mb-2">
+                                    <div id="anxiety-bar" class="bg-red-500 h-4 rounded-full progress-bar" style="width: 0%"></div>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm font-medium" id="anxiety-score">0%</span>
+                                    <span class="text-sm font-medium" id="anxiety-level">Minimal</span>
+                                </div>
+                                <p class="mt-2 text-sm text-text-dark opacity-80" id="anxiety-description">You are experiencing minimal to no anxiety symptoms.</p>
+                            </div>
+                            
+                            <!-- Stress Results -->
+                            <div>
+                                <h3 class="text-xl font-semibold mb-3 font-heading flex items-center">
+                                    <span class="w-4 h-4 rounded-full bg-yellow-500 mr-2"></span>
+                                    Stress
+                                </h3>
+                                <div class="w-full bg-gray-200 rounded-full h-4 mb-2">
+                                    <div id="stress-bar" class="bg-yellow-500 h-4 rounded-full progress-bar" style="width: 0%"></div>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm font-medium" id="stress-score">0%</span>
+                                    <span class="text-sm font-medium" id="stress-level">Minimal</span>
+                                </div>
+                                <p class="mt-2 text-sm text-text-dark opacity-80" id="stress-description">You are experiencing minimal to no stress symptoms.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Recommendations -->
+                    <div class="bg-white rounded-lg p-6 shadow-soft mb-8">
+                        <h3 class="text-xl font-semibold mb-4 font-heading">Personalized Recommendations</h3>
+                        <ul class="space-y-3" id="recommendations-list">
+                            <li class="flex items-start">
+                                <div class="w-8 h-8 rounded-full bg-primary bg-opacity-20 flex items-center justify-center mt-1 mr-3 flex-shrink-0">
+                                    <i class="fa fa-check text-primary"></i>
+                                </div>
+                                <p>Based on your results, we recommend continuing with your current self-care routine.</p>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="w-8 h-8 rounded-full bg-primary bg-opacity-20 flex items-center justify-center mt-1 mr-3 flex-shrink-0">
+                                    <i class="fa fa-heart text-primary"></i>
+                                </div>
+                                <p>Consider exploring our mindfulness and relaxation exercises in the resources section.</p>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="w-8 h-8 rounded-full bg-primary bg-opacity-20 flex items-center justify-center mt-1 mr-3 flex-shrink-0">
+                                    <i class="fa fa-users text-primary"></i>
+                                </div>
+                                <p>Join our peer support forum to connect with other educators facing similar experiences.</p>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Next Steps -->
+                    <div class="text-center">
+                        <p class="mb-6">Would you like to:</p>
+                        <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                            <button id="save-results" class="px-6 py-2 rounded-md bg-primary text-white hover:bg-opacity-90 transition-all-300 shadow-soft">Save Results</button>
+                            <button id="share-results" class="px-6 py-2 rounded-md border border-primary text-primary hover:bg-primary hover:text-white transition-all-300">Share Results</button>
+                            <button id="take-again" class="px-6 py-2 rounded-md border border-primary text-primary hover:bg-primary hover:text-white transition-all-300">Take Again</button>
+                        </div>
+                        <p class="mt-6 text-sm text-text-dark opacity-70">Remember, this assessment is for informational purposes only. If you're experiencing significant distress, consider speaking with a mental health professional.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-text-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center mr-3">
+                            <i class="fa fa-heart-o text-primary text-xl"></i>
+                        </div>
+                        <h2 class="text-2xl font-bold font-heading">Here2Hear</h2>
+                    </div>
+                    <p class="text-white opacity-70 mb-4">Supporting educators' mental health with tools, resources, and community.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-white opacity-70 hover:opacity-100 transition-all-300">
+                            <i class="fa fa-facebook"></i>
+                        </a>
+                        <a href="#" class="text-white opacity-70 hover:opacity-100 transition-all-300">
+                            <i class="fa fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-white opacity-70 hover:opacity-100 transition-all-300">
+                            <i class="fa fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-white opacity-70 hover:opacity-100 transition-all-300">
+                            <i class="fa fa-linkedin"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html#home" class="text-white opacity-70 hover:opacity-100 transition-all-300">Home</a></li>
+                        <li><a href="index.html#features" class="text-white opacity-70 hover:opacity-100 transition-all-300">Features</a></li>
+                        <li><a href="index.html#about" class="text-white opacity-70 hover:opacity-100 transition-all-300">About Us</a></li>
+                        <li><a href="resources.html" class="text-white opacity-70 hover:opacity-100 transition-all-300">Resources</a></li>
+                        <li><a href="index.html#contact" class="text-white opacity-70 hover:opacity-100 transition-all-300">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Resources</h3>
+                    <ul class="space-y-2">
+
+                        <li><a href="forum.html" class="text-white opacity-70 hover:opacity-100 transition-all-300">Peer Support Forum</a></li>
+                        <li><a href="index.html#library" class="text-white opacity-70 hover:opacity-100 transition-all-300">Resource Library</a></li>
+                        <li><a href="dass-test.html" class="text-white opacity-70 hover:opacity-100 transition-all-300">DASS Assessment</a></li>
+                        <li><a href="index.html#games" class="text-white opacity-70 hover:opacity-100 transition-all-300">De-stressing Games</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Contact Us</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i class="fa fa-envelope text-primary mt-1 mr-3"></i>
+                            <span class="text-white opacity-70">support@here2hear.edu</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-phone text-primary mt-1 mr-3"></i>
+                            <span class="text-white opacity-70">(555) 123-4567</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-map-marker text-primary mt-1 mr-3"></i>
+                            <span class="text-white opacity-70">123 Education Street, Mindful City, 10001</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-white border-opacity-20 mt-8 pt-8 text-center">
+                <p class="text-white opacity-70">&copy; 2025 Here2Hear. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // DASS Test Questions
+        const dassQuestions = [
+            // Depression Questions (7 items)
+            { id: 1, text: "I couldn't seem to experience any positive feeling at all", category: 'depression' },
+            { id: 2, text: "I found it difficult to work up the initiative to do things", category: 'depression' },
+            { id: 3, text: "I felt that I had nothing to look forward to", category: 'depression' },
+            { id: 4, text: "I felt down-hearted and blue", category: 'depression' },
+            { id: 5, text: "I was unable to become enthusiastic about anything", category: 'depression' },
+            { id: 6, text: "I felt I wasn't worth much as a person", category: 'depression' },
+            { id: 7, text: "I felt that life was meaningless", category: 'depression' },
+            
+            // Anxiety Questions (7 items)
+            { id: 8, text: "I felt I was close to panic", category: 'anxiety' },
+            { id: 9, text: "I was aware of dryness of my mouth", category: 'anxiety' },
+            { id: 10, text: "I had a feeling of shakiness (e.g., legs going to give way)", category: 'anxiety' },
+            { id: 11, text: "I found myself in situations that made me so anxious I was most relieved when they ended", category: 'anxiety' },
+            { id: 12, text: "I felt I was using a lot of nervous energy", category: 'anxiety' },
+            { id: 13, text: "I experienced breathing difficulty (e.g., excessively rapid breathing, breathlessness in the absence of physical exertion)", category: 'anxiety' },
+            { id: 14, text: "I had a feeling of faintness", category: 'anxiety' },
+            
+            // Stress Questions (7 items)
+            { id: 15, text: "I found it hard to wind down", category: 'stress' },
+            { id: 16, text: "I was intolerant of anything that kept me from getting on with what I was doing", category: 'stress' },
+            { id: 17, text: "I felt that I was rather touchy", category: 'stress' },
+            { id: 18, text: "I found it difficult to relax", category: 'stress' },
+            { id: 19, text: "I felt nervous and 'on edge'", category: 'stress' },
+            { id: 20, text: "I was easily upset or agitated", category: 'stress' },
+            { id: 21, text: "I found it hard to calm down after something upset me", category: 'stress' }
+        ];
+        
+        // Assessment Variables
+        let currentQuestionIndex = 0;
+        const userResponses = {};
+        let timeRemaining = 600; // 10 minutes in seconds
+        let timerInterval;
+        
+        // DOM Elements
+        const startAssessmentBtn = document.getElementById('start-assessment');
+        const assessmentIntro = document.querySelector('section:nth-of-type(2)');
+        const assessmentQuestions = document.getElementById('assessment-questions');
+        const assessmentResults = document.getElementById('assessment-results');
+        const questionText = document.getElementById('question-text');
+        const responseOptions = document.getElementById('response-options');
+        const questionProgress = document.getElementById('question-progress');
+        const progressBar = document.getElementById('progress-bar');
+        const prevQuestionBtn = document.getElementById('prev-question');
+        const nextQuestionBtn = document.getElementById('next-question');
+        const timeRemainingEl = document.getElementById('time-remaining');
+        
+        // Start Assessment
+        startAssessmentBtn.addEventListener('click', function() {
+            assessmentIntro.classList.add('hidden');
+            assessmentQuestions.classList.remove('hidden');
+            
+            // Start timer
+            startTimer();
+            
+            // Load first question
+            loadQuestion(0);
+        });
+        
+        // Load Question
+        function loadQuestion(index) {
+            const question = dassQuestions[index];
+            questionText.textContent = `${question.id}. ${question.text}`;
+            
+            // Clear previous selections
+            responseOptions.innerHTML = '';
+            
+            // Create response options
+            const options = [
+                'Did not apply to me at all',
+                'Applied to me to some degree, or some of the time',
+                'Applied to me to a considerable degree, or a good part of the time',
+                'Applied to me very much, or most of the time'
+            ];
+            
+            options.forEach((option, i) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'flex items-center';
+                optionDiv.innerHTML = `
+                    <input type="radio" id="option-${i}" name="response" value="${i}" class="w-5 h-5 text-primary focus:ring-primary" ${userResponses[question.id] == i ? 'checked' : ''}>
+                    <label for="option-${i}" class="ml-3 text-lg">${option}</label>
+                `;
+                responseOptions.appendChild(optionDiv);
+            });
+            
+            // Update progress
+            questionProgress.textContent = `Question ${index + 1} of ${dassQuestions.length}`;
+            progressBar.style.width = `${((index + 1) / dassQuestions.length) * 100}%`;
+            
+            // Update buttons
+            prevQuestionBtn.disabled = index === 0;
+            nextQuestionBtn.textContent = index === dassQuestions.length - 1 ? 'Finish' : 'Next';
+            
+            // Save current question index
+            currentQuestionIndex = index;
+        }
+        
+        // Next Question
+        nextQuestionBtn.addEventListener('click', function() {
+            // Save current response
+            const selectedOption = document.querySelector('input[name="response"]:checked');
+            if (!selectedOption) {
+                alert('Please select a response before proceeding.');
+                return;
+            }
+            
+            userResponses[dassQuestions[currentQuestionIndex].id] = parseInt(selectedOption.value);
+            
+            // Go to next question or show results
+            if (currentQuestionIndex < dassQuestions.length - 1) {
+                loadQuestion(currentQuestionIndex + 1);
+            } else {
+                showResults();
+            }
+        });
+        
+        // Previous Question
+        prevQuestionBtn.addEventListener('click', function() {
+            if (currentQuestionIndex > 0) {
+                loadQuestion(currentQuestionIndex - 1);
+            }
+        });
+        
+        // Start Timer
+        function startTimer() {
+            timerInterval = setInterval(function() {
+                timeRemaining--;
+                
+                // Format time as MM:SS
+                const minutes = Math.floor(timeRemaining / 60);
+                const seconds = timeRemaining % 60;
+                timeRemainingEl.textContent = `Time Remaining: ${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                // End assessment if time runs out
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    showResults();
+                }
+            }, 1000);
+        }
+        
+        // Show Results
+        function showResults() {
+            // Stop timer
+            clearInterval(timerInterval);
+            
+            // Hide questions, show results
+            assessmentQuestions.classList.add('hidden');
+            assessmentResults.classList.remove('hidden');
+            
+            // Calculate scores
+            const scores = calculateScores();
+            
+            // Update results display
+            updateResultsDisplay(scores);
+            
+            // Create chart
+            createResultsChart(scores);
+            
+            // Generate recommendations
+            generateRecommendations(scores);
+        }
+        
+        // Calculate Scores
+        function calculateScores() {
+            const scores = {
+                depression: 0,
+                anxiety: 0,
+                stress: 0
+            };
+            
+            // Sum responses for each category
+            dassQuestions.forEach(question => {
+                if (userResponses[question.id] !== undefined) {
+                    scores[question.category] += userResponses[question.id];
+                }
+            });
+            
+            // Calculate percentages (max score per category is 21)
+            scores.depressionPercent = Math.round((scores.depression / 21) * 100);
+            scores.anxietyPercent = Math.round((scores.anxiety / 21) * 100);
+            scores.stressPercent = Math.round((scores.stress / 21) * 100);
+            
+            // Determine severity levels
+            scores.depressionLevel = getSeverityLevel(scores.depression, 'depression');
+            scores.anxietyLevel = getSeverityLevel(scores.anxiety, 'anxiety');
+            scores.stressLevel = getSeverityLevel(scores.stress, 'stress');
+            
+            // Get descriptions
+            scores.depressionDescription = getLevelDescription(scores.depressionLevel, 'depression');
+            scores.anxietyDescription = getLevelDescription(scores.anxietyLevel, 'anxiety');
+            scores.stressDescription = getLevelDescription(scores.stressLevel, 'stress');
+            
+            return scores;
+        }
+        
+        // Get Severity Level
+        function getSeverityLevel(score, category) {
+            // DASS-21 scoring thresholds
+            const thresholds = {
+                depression: [0, 4, 10, 13, 21], // Minimal, Mild, Moderate, Severe, Extreme
+                anxiety: [0, 3, 7, 9, 21],     // Minimal, Mild, Moderate, Severe, Extreme
+                stress: [0, 7, 14, 18, 21]     // Minimal, Mild, Moderate, Severe, Extreme
+            };
+            
+            const levels = ['Minimal', 'Mild', 'Moderate', 'Severe', 'Extreme'];
+            
+            for (let i = thresholds[category].length - 1; i >= 0; i--) {
+                if (score >= thresholds[category][i]) {
+                    return levels[i];
+                }
+            }
+            
+            return 'Minimal';
+        }
+        
+        // Get Level Description
+        function getLevelDescription(level, category) {
+            const descriptions = {
+                depression: {
+                    'Minimal': 'You are experiencing minimal to no depressive symptoms.',
+                    'Mild': 'You are experiencing mild depressive symptoms that may be manageable with self-care strategies.',
+                    'Moderate': 'You are experiencing moderate depressive symptoms that may be impacting your daily functioning.',
+                    'Severe': 'You are experiencing severe depressive symptoms that are likely impacting your daily life significantly.',
+                    'Extreme': 'You are experiencing extreme depressive symptoms that require professional attention.'
+                },
+                anxiety: {
+                    'Minimal': 'You are experiencing minimal to no anxiety symptoms.',
+                    'Mild': 'You are experiencing mild anxiety symptoms that may be manageable with relaxation techniques.',
+                    'Moderate': 'You are experiencing moderate anxiety symptoms that may be causing some distress.',
+                    'Severe': 'You are experiencing severe anxiety symptoms that are likely causing significant distress.',
+                    'Extreme': 'You are experiencing extreme anxiety symptoms that require professional attention.'
+                },
+                stress: {
+                    'Minimal': 'You are experiencing minimal to no stress symptoms.',
+                    'Mild': 'You are experiencing mild stress symptoms that may be manageable with stress management techniques.',
+                    'Moderate': 'You are experiencing moderate stress symptoms that may be affecting your mood and energy levels.',
+                    'Severe': 'You are experiencing severe stress symptoms that are likely impacting your daily functioning.',
+                    'Extreme': 'You are experiencing extreme stress symptoms that require professional attention.'
+                }
+            };
+            
+            return descriptions[category][level] || '';
+        }
+        
+        // Update Results Display
+        function updateResultsDisplay(scores) {
+            // Update depression results
+            document.getElementById('depression-score').textContent = `${scores.depressionPercent}%`;
+            document.getElementById('depression-level').textContent = scores.depressionLevel;
+            document.getElementById('depression-description').textContent = scores.depressionDescription;
+            
+            // Animate progress bar
+            setTimeout(() => {
+                document.getElementById('depression-bar').style.width = `${scores.depressionPercent}%`;
+            }, 300);
+            
+            // Update anxiety results
+            document.getElementById('anxiety-score').textContent = `${scores.anxietyPercent}%`;
+            document.getElementById('anxiety-level').textContent = scores.anxietyLevel;
+            document.getElementById('anxiety-description').textContent = scores.anxietyDescription;
+            
+            // Animate progress bar
+            setTimeout(() => {
+                document.getElementById('anxiety-bar').style.width = `${scores.anxietyPercent}%`;
+            }, 600);
+            
+            // Update stress results
+            document.getElementById('stress-score').textContent = `${scores.stressPercent}%`;
+            document.getElementById('stress-level').textContent = scores.stressLevel;
+            document.getElementById('stress-description').textContent = scores.stressDescription;
+            
+            // Animate progress bar
+            setTimeout(() => {
+                document.getElementById('stress-bar').style.width = `${scores.stressPercent}%`;
+            }, 900);
+        }
+        
+        // Create Results Chart
+        function createResultsChart(scores) {
+            const ctx = document.getElementById('results-chart').getContext('2d');
+            
+            new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['Depression', 'Anxiety', 'Stress'],
+                    datasets: [{
+                        label: 'Your Scores',
+                        data: [scores.depressionPercent, scores.anxietyPercent, scores.stressPercent],
+                        backgroundColor: 'rgba(138, 154, 91, 0.2)',
+                        borderColor: 'rgba(138, 154, 91, 1)',
+                        borderWidth: 2,
+                        pointBackgroundColor: [
+                            'rgba(54, 162, 235, 1)', // Blue for Depression
+                            'rgba(255, 99, 132, 1)', // Red for Anxiety
+                            'rgba(255, 206, 86, 1)'  // Yellow for Stress
+                        ],
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: [
+                            'rgba(54, 162, 235, 1)',
+                            'rgba(255, 99, 132, 1)',
+                            'rgba(255, 206, 86, 1)'
+                        ]
+                    }]
+                },
+                options: {
+                    scales: {
+                        r: {
+                            angleLines: {
+                                display: true
+                            },
+                            suggestedMin: 0,
+                            suggestedMax: 100,
+                            ticks: {
+                                stepSize: 20
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `${context.label}: ${context.raw}%`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Generate Recommendations
+        function generateRecommendations(scores) {
+            const recommendationsList = document.getElementById('recommendations-list');
+            recommendationsList.innerHTML = '';
+            
+            // Base recommendations
+            const recommendations = [
+                {
+                    condition: true,
+                    icon: 'check',
+                    text: 'Based on your results, we recommend continuing with your current self-care routine.'
+                },
+                {
+                    condition: true,
+                    icon: 'heart',
+                    text: 'Consider exploring our mindfulness and relaxation exercises in the resources section.'
+                },
+                {
+                    condition: true,
+                    icon: 'users',
+                    text: 'Join our peer support forum to connect with other educators facing similar experiences.'
+                }
+            ];
+            
+            // Add specific recommendations based on scores
+            if (scores.depressionLevel === 'Moderate' || scores.depressionLevel === 'Severe' || scores.depressionLevel === 'Extreme') {
+                recommendations.push({
+                    condition: true,
+                    icon: 'book',
+                    text: 'Explore our "Managing Low Mood" module for strategies to help improve your mood.'
+                });
+            }
+            
+            if (scores.anxietyLevel === 'Moderate' || scores.anxietyLevel === 'Severe' || scores.anxietyLevel === 'Extreme') {
+                recommendations.push({
+                    condition: true,
+                    icon: 'breath',
+                    text: 'Try our breathing exercises and grounding techniques to help manage anxiety symptoms.'
+                });
+            }
+            
+            if (scores.stressLevel === 'Moderate' || scores.stressLevel === 'Severe' || scores.stressLevel === 'Extreme') {
+                recommendations.push({
+                    condition: true,
+                    icon: 'balance-scale',
+                    text: 'Check out our "Work-Life Balance" resources for tips on managing stress levels.'
+                });
+            }
+            
+            // Add professional help recommendation if needed
+            const highSeverityLevels = ['Severe', 'Extreme'];
+            if (highSeverityLevels.includes(scores.depressionLevel) || 
+                highSeverityLevels.includes(scores.anxietyLevel) || 
+                highSeverityLevels.includes(scores.stressLevel)) {
+                recommendations.push({
+                    condition: true,
+                    icon: 'user-md',
+                    text: 'Consider reaching out to a mental health professional for additional support. Our resource library includes a directory of providers.'
+                });
+            }
+            
+            // Add recommendations to DOM
+            recommendations.forEach(rec => {
+                if (rec.condition) {
+                    const li = document.createElement('li');
+                    li.className = 'flex items-start';
+                    li.innerHTML = `
+                        <div class="w-8 h-8 rounded-full bg-primary bg-opacity-20 flex items-center justify-center mt-1 mr-3 flex-shrink-0">
+                            <i class="fa fa-${rec.icon} text-primary"></i>
+                        </div>
+                        <p>${rec.text}</p>
+                    `;
+                    recommendationsList.appendChild(li);
+                }
+            });
+        }
+        
+        // Button Event Listeners
+        document.getElementById('save-results').addEventListener('click', function() {
+            alert('Results saved to your profile.');
+        });
+        
+        document.getElementById('share-results').addEventListener('click', function() {
+            alert('Share functionality coming soon!');
+        });
+        
+        document.getElementById('take-again').addEventListener('click', function() {
+            // Reset assessment
+            currentQuestionIndex = 0;
+            Object.keys(userResponses).forEach(key => delete userResponses[key]);
+            timeRemaining = 600;
+            
+            // Go back to introduction
+            assessmentResults.classList.add('hidden');
+            assessmentIntro.classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>

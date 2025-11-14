@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Here2Hear | Resource Library</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500;600;700&family=Alegreya+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#8A9A5B', // Sage green
+                        secondary: '#F5F5DC', // Warm beige
+                        tertiary: '#E5E4E2', // Light gray
+                        accent: '#A8CD9F', // Soft mint
+                        dark: '#3E4C4A', // Deep teal
+                        light: '#F8F8F8', // Off white
+                    },
+                    fontFamily: {
+                        sans: ['Alegreya Sans', 'sans-serif'],
+                        serif: ['Alegreya', 'serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .font-heading {
+                font-family: 'Alegreya', serif;
+            }
+            .font-body {
+                font-family: 'Alegreya Sans', sans-serif;
+            }
+            .bg-gradient-primary {
+                background: linear-gradient(135deg, #8A9A5B 0%, #A8CD9F 100%);
+            }
+            .resource-card {
+                @apply bg-white rounded-lg shadow-md overflow-hidden transition-all duration-300;
+            }
+            .resource-card:hover {
+                @apply shadow-lg transform -translate-y-1;
+            }
+            .fade-in {
+                animation: fadeIn 0.5s ease-in-out;
+            }
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(10px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+        }
+    </style>
+</head>
+<body class="bg-light font-body text-dark">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-soft sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="w-10 h-10 rounded-full bg-gradient-primary flex items-center justify-center">
+                    <i class="fa fa-heart-o text-white text-xl"></i>
+                </div>
+                <span class="text-2xl font-bold text-primary font-heading">Here2Hear</span>
+            </div>
+
+            <!-- Desktop Navigation -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="index.html" class="text-dark hover:text-primary transition-all-300">Home</a>
+                <a href="journal.html" class="text-dark hover:text-primary transition-all-300">Mood Tracking</a>
+                <a href="index.html#modules" class="text-dark hover:text-primary transition-all-300">Modules</a>
+                <a href="forum.html" class="text-dark hover:text-primary transition-all-300">Peer Forum</a>
+                <a href="resources.html" class="text-primary font-medium transition-all-300">Resources</a>
+                <a href="index.html#dashboard" class="text-dark hover:text-primary transition-all-300">Dashboard</a>
+            </div>
+
+            <!-- Mobile Navigation Toggle -->
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-dark hover:text-primary focus:outline-none">
+                    <i class="fa fa-bars text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Auth Buttons -->
+            <div class="hidden md:flex items-center space-x-4">
+                <button class="px-4 py-2 rounded-md text-primary border border-primary hover:bg-primary hover:text-white transition-all-300">Login</button>
+                <button class="px-4 py-2 rounded-md bg-primary text-white hover:bg-opacity-90 transition-all-300">Sign Up</button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t border-tertiary">
+            <div class="container mx-auto px-4 py-2 flex flex-col space-y-3">
+                <a href="index.html" class="py-2 text-dark hover:text-primary transition-all-300">Home</a>
+                <a href="journal.html" class="py-2 text-dark hover:text-primary transition-all-300">Mood Tracking</a>
+                <a href="index.html#modules" class="py-2 text-dark hover:text-primary transition-all-300">Modules</a>
+                <a href="forum.html" class="py-2 text-dark hover:text-primary transition-all-300">Peer Forum</a>
+                <a href="resources.html" class="py-2 text-primary font-medium transition-all-300">Resources</a>
+                <a href="index.html#dashboard" class="py-2 text-dark hover:text-primary transition-all-300">Dashboard</a>
+                <div class="flex space-x-4 py-2">
+                    <button class="flex-1 px-4 py-2 rounded-md text-primary border border-primary hover:bg-primary hover:text-white transition-all-300">Login</button>
+                    <button class="flex-1 px-4 py-2 rounded-md bg-primary text-white hover:bg-opacity-90 transition-all-300">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="py-12 px-4 bg-secondary bg-opacity-30 mb-12">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-6 text-dark font-heading">Resource <span class="text-primary">Library</span></h1>
+            <p class="text-lg mb-8 max-w-2xl mx-auto">Discover and share tools, strategies, and personal experiences to support teacher mental health and well-being.</p>
+            <button id="share-resource-btn" class="px-6 py-3 rounded-md bg-primary text-white font-medium hover:bg-opacity-90 transition-all-300 shadow-soft">
+                <i class="fa fa-plus mr-2"></i>Share Your Resource
+            </button>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 max-w-6xl mb-12">
+        <!-- Search Bar -->
+        <div class="mb-8">
+            <div class="relative max-w-md mx-auto">
+                <input type="text" id="search-resources" placeholder="Search resources..." class="w-full pl-10 pr-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                <i class="fa fa-search absolute left-3 top-4 text-gray-400"></i>
+            </div>
+        </div>
+        
+        <!-- Category Filters -->
+        <div class="flex flex-wrap justify-center gap-4 mb-10">
+            <button class="category-filter px-4 py-2 rounded-full bg-primary text-white" data-category="all">All Content</button>
+            <button class="category-filter px-4 py-2 rounded-full bg-secondary text-dark hover:bg-primary hover:text-white transition-all-300" data-category="article">Articles</button>
+            <button class="category-filter px-4 py-2 rounded-full bg-secondary text-dark hover:bg-primary hover:text-white transition-all-300" data-category="audio">Audio Guides</button>
+            <button class="category-filter px-4 py-2 rounded-full bg-secondary text-dark hover:bg-primary hover:text-white transition-all-300" data-category="exercise">Mindfulness Exercises</button>
+            <button class="category-filter px-4 py-2 rounded-full bg-secondary text-dark hover:bg-primary hover:text-white transition-all-300" data-category="worksheet">Worksheets</button>
+            <button class="category-filter px-4 py-2 rounded-full bg-secondary text-dark hover:bg-primary hover:text-white transition-all-300" data-category="video">Videos</button>
+            <button class="category-filter px-4 py-2 rounded-full bg-secondary text-dark hover:bg-primary hover:text-white transition-all-300" data-category="strategy">Teaching Strategies</button>
+            <button class="category-filter px-4 py-2 rounded-full bg-secondary text-dark hover:bg-primary hover:text-white transition-all-300" data-category="personal">Personal Experiences</button>
+        </div>
+        
+        <!-- Resource Cards -->
+        <div id="resources-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Resources will be dynamically loaded here -->
+        </div>
+        
+        <!-- No Resources Message -->
+        <div id="no-resources-message" class="text-center py-12 hidden">
+            <div class="w-24 h-24 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-4">
+                <i class="fa fa-book text-4xl text-gray-400"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-2">No resources yet</h3>
+            <p class="text-gray-500 mb-6">Be the first to share a resource with the community</p>
+            <button id="start-first-resource-btn" class="px-6 py-2 rounded-md bg-primary text-white font-medium hover:bg-opacity-90 transition-all">
+                <i class="fa fa-plus mr-2"></i>Share Your First Resource
+            </button>
+        </div>
+    </main>
+
+    <!-- Share Resource Modal -->
+    <div id="share-resource-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-lg shadow-xl w-full max-w-2xl mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold font-heading">Share a Resource</h2>
+                    <button id="close-resource-modal-btn" class="text-gray-500 hover:text-gray-700 focus:outline-none">
+                        <i class="fa fa-times text-xl"></i>
+                    </button>
+                </div>
+                
+                <form id="share-resource-form">
+                    <div class="mb-4">
+                        <label for="resource-title" class="block text-gray-700 font-medium mb-2">Title</label>
+                        <input type="text" id="resource-title" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Give your resource a title" required>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="resource-category" class="block text-gray-700 font-medium mb-2">Category</label>
+                        <select id="resource-category" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" required>
+                            <option value="">Select a category</option>
+                            <option value="article">Article</option>
+                            <option value="audio">Audio Guide</option>
+                            <option value="exercise">Mindfulness Exercise</option>
+                            <option value="worksheet">Worksheet</option>
+                            <option value="video">Video</option>
+                            <option value="strategy">Teaching Strategy</option>
+                            <option value="personal">Personal Experience</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="resource-description" class="block text-gray-700 font-medium mb-2">Description</label>
+                        <textarea id="resource-description" rows="4" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Describe your resource and how it has helped you" required></textarea>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label for="resource-link" class="block text-gray-700 font-medium mb-2">Link (optional)</label>
+                        <input type="url" id="resource-link" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Add a link to your resource">
+                    </div>
+                    
+                    <div class="flex items-center mb-6">
+                        <input type="checkbox" id="anonymous-resource" class="mr-2" checked>
+                        <label for="anonymous-resource" class="text-gray-700">Share anonymously</label>
+                    </div>
+                    
+                    <div class="flex justify-end">
+                        <button type="button" id="cancel-share-btn" class="px-4 py-2 rounded-md border border-gray-300 text-dark font-medium mr-3 hover:bg-gray-100 transition-all-300">Cancel</button>
+                        <button type="submit" class="px-4 py-2 rounded-md bg-primary text-white font-medium hover:bg-opacity-90 transition-all-300">Share Resource</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Resource Detail Modal -->
+    <div id="resource-detail-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-lg shadow-xl w-full max-w-4xl mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 id="modal-resource-title" class="text-2xl font-bold font-heading"></h2>
+                    <button id="close-detail-modal-btn" class="text-gray-500 hover:text-gray-700 focus:outline-none">
+                        <i class="fa fa-times text-xl"></i>
+                    </button>
+                </div>
+                
+                <div id="resource-detail-content">
+                    <!-- Resource content will be dynamically loaded here -->
+                </div>
+                
+                <div class="border-t border-gray-200 mt-6 pt-6">
+                    <h3 class="text-xl font-semibold mb-4">Comments</h3>
+                    <div id="resource-comments-container" class="space-y-4 mb-6">
+                        <!-- Comments will be dynamically loaded here -->
+                    </div>
+                    
+                    <form id="new-resource-comment-form">
+                        <div class="mb-4">
+                            <textarea id="resource-comment-content" rows="3" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Share your thoughts about this resource..." required></textarea>
+                        </div>
+                        
+                        <div class="flex items-center mb-4">
+                            <input type="checkbox" id="anonymous-resource-comment" class="mr-2" checked>
+                            <label for="anonymous-resource-comment" class="text-gray-700">Comment anonymously</label>
+                        </div>
+                        
+                        <div class="flex justify-end">
+                            <button type="submit" class="px-6 py-2 rounded-md bg-primary text-white font-medium hover:bg-opacity-90 transition-all-300">
+                                Post Comment
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="notification" class="fixed bottom-6 right-6 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 flex items-center">
+        <i class="fa fa-check-circle mr-2"></i>
+        <span id="notification-message">Operation successful!</span>
+    </div>
+
+    <script>
+        // DOM Elements
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const shareResourceBtn = document.getElementById('share-resource-btn');
+        const startFirstResourceBtn = document.getElementById('start-first-resource-btn');
+        const shareResourceModal = document.getElementById('share-resource-modal');
+        const closeResourceModalBtn = document.getElementById('close-resource-modal-btn');
+        const cancelShareBtn = document.getElementById('cancel-share-btn');
+        const shareResourceForm = document.getElementById('share-resource-form');
+        const resourcesContainer = document.getElementById('resources-container');
+        const noResourcesMessage = document.getElementById('no-resources-message');
+        const searchResourcesInput = document.getElementById('search-resources');
+        const categoryFilters = document.querySelectorAll('.category-filter');
+        const resourceDetailModal = document.getElementById('resource-detail-modal');
+        const closeDetailModalBtn = document.getElementById('close-detail-modal-btn');
+        const modalResourceTitle = document.getElementById('modal-resource-title');
+        const resourceDetailContent = document.getElementById('resource-detail-content');
+        const resourceCommentsContainer = document.getElementById('resource-comments-container');
+        const newResourceCommentForm = document.getElementById('new-resource-comment-form');
+        const notification = document.getElementById('notification');
+        const notificationMessage = document.getElementById('notification-message');
+        
+        // Mobile menu toggle
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Modal functionality
+        shareResourceBtn.addEventListener('click', () => {
+            shareResourceModal.classList.remove('hidden');
+            document.getElementById('resource-title').focus();
+        });
+        
+        startFirstResourceBtn.addEventListener('click', () => {
+            shareResourceModal.classList.remove('hidden');
+            document.getElementById('resource-title').focus();
+        });
+        
+        closeResourceModalBtn.addEventListener('click', () => {
+            shareResourceModal.classList.add('hidden');
+        });
+        
+        cancelShareBtn.addEventListener('click', () => {
+            shareResourceModal.classList.add('hidden');
+        });
+        
+        closeDetailModalBtn.addEventListener('click', () => {
+            resourceDetailModal.classList.add('hidden');
+        });
+        
+        // Close modals when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === shareResourceModal) {
+                shareResourceModal.classList.add('hidden');
+            }
+            if (e.target === resourceDetailModal) {
+                resourceDetailModal.classList.add('hidden');
+            }
+        });
+        
+        // Resources data storage
+        let resourcesData = JSON.parse(localStorage.getItem('here2hear_resources')) || {
+            resources: [],
+            nextResourceId: 1,
+            nextCommentId: 1
+        };
+        
+        // Generate anonymous username
+        function generateAnonymousUsername() {
+            const adjectives = ['Calm', 'Wise', 'Patient', 'Compassionate', 'Insightful', 'Caring', 'Reflective', 'Mindful', 'Resilient', 'Empathetic'];
+            const nouns = ['Educator', 'Teacher', 'Mentor', 'Guide', 'Instructor', 'Facilitator', 'Coach', 'Tutor', 'Trainer', 'Advisor'];
+            
+            const randomAdjective = adjectives[Math.floor(Math.random() * adjectives.length)];
+            const randomNoun = nouns[Math.floor(Math.random() * nouns.length)];
+            const randomNumber = Math.floor(100 + Math.random() * 900);
+            
+            return `${randomAdjective}${randomNoun}${randomNumber}`;
+        }
+        
+        // Format date
+        function formatDate(timestamp) {
+            const date = new Date(timestamp);
+            const options = { year: 'numeric', month: 'short', day: 'numeric', hour: 'numeric', minute: 'numeric' };
+            return date.toLocaleDateString('en-US', options);
+        }
+        
+        // Get category display name
+        function getCategoryName(category) {
+            const categories = {
+                'article': 'Article',
+                'audio': 'Audio Guide',
+                'exercise': 'Mindfulness Exercise',
+                'worksheet': 'Worksheet',
+                'video': 'Video',
+                'strategy': 'Teaching Strategy',
+                'personal': 'Personal Experience'
+            };
+            
+            return categories[category] || category;
+        }
+        
+        // Get category icon
+        function getCategoryIcon(category) {
+            const icons = {
+                'article': 'fa-file-text-o',
+                'audio': 'fa-headphones',
+                'exercise': 'fa-leaf',
+                'worksheet': 'fa-book',
+                'video': 'fa-video-camera',
+                'strategy': 'fa-lightbulb-o',
+                'personal': 'fa-heart-o'
+            };
+            
+            return icons[category] || 'fa-file-o';
+        }
+        
+        // Get action button text based on category
+        function getActionButtonText(category) {
+            const buttonTexts = {
+                'article': 'View',
+                'audio': 'Listen',
+                'exercise': 'Try',
+                'worksheet': 'Download',
+                'video': 'Watch',
+                'strategy': 'Read',
+                'personal': 'Read'
+            };
+            
+            return buttonTexts[category] || 'View';
+        }
+        
+        // Render resources
+        function renderResources(resources = resourcesData.resources) {
+            if (resources.length === 0) {
+                resourcesContainer.classList.add('hidden');
+                noResourcesMessage.classList.remove('hidden');
+                return;
+            }
+            
+            resourcesContainer.classList.remove('hidden');
+            noResourcesMessage.classList.add('hidden');
+            
+            // Clear container
+            resourcesContainer.innerHTML = '';
+            
+            // Sort resources by most recent first
+            const sortedResources = [...resources].sort((a, b) => b.timestamp - a.timestamp);
+            
+            // Add resources to container
+            sortedResources.forEach(resource => {
+                const categoryIcon = getCategoryIcon(resource.category);
+                const actionButtonText = getActionButtonText(resource.category);
+                const commentCount = resource.comments ? resource.comments.length : 0;
+                
+                const resourceCard = document.createElement('div');
+                resourceCard.className = 'resource-card fade-in';
+                
+                resourceCard.innerHTML = `
+                    <div class="h-40 bg-primary bg-opacity-10 flex items-center justify-center">
+                        <i class="fa ${categoryIcon} text-primary text-5xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="px-3 py-1 bg-primary bg-opacity-20 text-primary rounded-full text-sm">${getCategoryName(resource.category)}</span>
+                            <span class="text-sm text-dark opacity-60">Shared by: ${resource.author}</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2 font-heading">${resource.title}</h3>
+                        <p class="text-dark opacity-80 mb-4 line-clamp-2">${resource.description}</p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center">
+                                <button class="flex items-center text-dark opacity-60 hover:opacity-100 mr-4 like-btn" data-resource-id="${resource.id}">
+                                    <i class="fa fa-heart-o mr-1"></i> <span>${resource.likes || 0}</span>
+                                </button>
+                                <button class="flex items-center text-dark opacity-60 hover:opacity-100 comment-count-btn" data-resource-id="${resource.id}">
+                                    <i class="fa fa-comment-o mr-1"></i> <span>${commentCount}</span>
+                                </button>
+                            </div>
+                            <button class="px-4 py-2 rounded-md bg-primary text-white hover:bg-opacity-90 transition-all-300 view-resource-btn" data-resource-id="${resource.id}">${actionButtonText}</button>
+                        </div>
+                    </div>
+                `;
+                
+                resourcesContainer.appendChild(resourceCard);
+                
+                // Add event listeners
+                const likeBtn = resourceCard.querySelector('.like-btn');
+                likeBtn.addEventListener('click', () => {
+                    likeResource(resource.id);
+                });
+                
+                const viewBtn = resourceCard.querySelector('.view-resource-btn');
+                viewBtn.addEventListener('click', () => {
+                    viewResource(resource.id);
+                });
+                
+                const commentCountBtn = resourceCard.querySelector('.comment-count-btn');
+                commentCountBtn.addEventListener('click', () => {
+                    viewResource(resource.id);
+                });
+            });
+        }
+        
+        // View resource details
+        function viewResource(resourceId) {
+            const resource = resourcesData.resources.find(r => r.id === resourceId);
+            
+            if (!resource) {
+                showNotification('Resource not found', 'error');
+                return;
+            }
+            
+            modalResourceTitle.textContent = resource.title;
+            
+            const categoryIcon = getCategoryIcon(resource.category);
+            const actionButtonText = getActionButtonText(resource.category);
+            
+            let linkHtml = '';
+            if (resource.link) {
+                linkHtml = `
+                    <div class="mt-4">
+                        <a href="${resource.link}" target="_blank" class="inline-flex items-center text-primary hover:underline">
+                            <i class="fa fa-external-link mr-1"></i> Visit Resource
+                        </a>
+                    </div>
+                `;
+            }
+            
+            resourceDetailContent.innerHTML = `
+                <div class="flex items-start mb-4">
+                    <div class="w-10 h-10 rounded-full bg-primary bg-opacity-20 flex items-center justify-center mr-3 flex-shrink-0">
+                        <span class="font-medium text-primary">${resource.author.charAt(0)}</span>
+                    </div>
+                    <div>
+                        <div class="flex items-center mb-1">
+                            <h4 class="font-medium mr-2">${resource.author}</h4>
+                            <span class="text-xs text-dark opacity-60">${formatDate(resource.timestamp)}</span>
+                        </div>
+                        <div class="flex items-center mb-3">
+                            <span class="inline-block px-2 py-1 bg-primary bg-opacity-20 text-primary rounded-full text-xs font-medium mr-2">${getCategoryName(resource.category)}</span>
+                            <button class="flex items-center text-dark opacity-60 hover:opacity-100 like-btn" data-resource-id="${resource.id}">
+                                <i class="fa fa-heart-o mr-1"></i> <span>${resource.likes || 0}</span>
+                            </button>
+                        </div>
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 rounded-full bg-primary bg-opacity-10 flex items-center justify-center mr-4">
+                                <i class="fa ${categoryIcon} text-primary text-2xl"></i>
+                            </div>
+                            <p class="text-dark opacity-80">${resource.description}</p>
+                        </div>
+                        ${linkHtml}
+                    </div>
+                </div>
+            `;
+            
+            // Render comments
+            renderResourceComments(resource.comments || []);
+            
+            // Store current resource ID in form for comment submission
+            newResourceCommentForm.dataset.resourceId = resourceId;
+            
+            // Add event listener to like button
+            const likeBtn = resourceDetailContent.querySelector('.like-btn');
+            if (likeBtn) {
+                likeBtn.addEventListener('click', () => {
+                    likeResource(resourceId);
+                });
+            }
+            
+            // Show modal
+            resourceDetailModal.classList.remove('hidden');
+        }
+        
+        // Render resource comments
+        function renderResourceComments(comments) {
+            // Clear container
+            resourceCommentsContainer.innerHTML = '';
+            
+            if (comments.length === 0) {
+                resourceCommentsContainer.innerHTML = `
+                    <div class="text-center py-8">
+                        <p class="text-gray-500">No comments yet. Be the first to share your thoughts!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Sort comments by oldest first
+            const sortedComments = [...comments].sort((a, b) => a.timestamp - b.timestamp);
+            
+            // Add comments to container
+            sortedComments.forEach(comment => {
+                const commentCard = document.createElement('div');
+                commentCard.className = 'bg-white rounded-lg shadow-sm p-4 mb-4 transition-all duration-300 border-l-4 border-primary';
+                
+                commentCard.innerHTML = `
+                    <div class="flex items-start">
+                        <div class="w-8 h-8 rounded-full bg-primary bg-opacity-20 flex items-center justify-center mr-3 flex-shrink-0">
+                            <span class="font-medium text-primary">${comment.author.charAt(0)}</span>
+                        </div>
+                        <div class="flex-grow">
+                            <div class="flex items-center justify-between mb-1">
+                                <h5 class="font-medium">${comment.author}</h5>
+                                <span class="text-xs text-dark opacity-60">${formatDate(comment.timestamp)}</span>
+                            </div>
+                            <p class="text-dark opacity-80">${comment.content}</p>
+                            <div class="flex justify-end mt-2">
+                                <button class="delete-resource-comment-btn text-gray-400 hover:text-red-500 text-sm" data-resource-id="${comment.resourceId}" data-comment-id="${comment.id}">
+                                    <i class="fa fa-trash-o mr-1"></i> Delete
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                resourceCommentsContainer.appendChild(commentCard);
+                
+                // Add event listener to delete comment button
+                const deleteBtn = commentCard.querySelector('.delete-resource-comment-btn');
+                deleteBtn.addEventListener('click', () => {
+                    if (confirm('Are you sure you want to delete this comment?')) {
+                        deleteResourceComment(comment.resourceId, comment.id);
+                    }
+                });
+            });
+        }
+        
+        // Add new resource
+        shareResourceForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const title = document.getElementById('resource-title').value;
+            const category = document.getElementById('resource-category').value;
+            const description = document.getElementById('resource-description').value;
+            const link = document.getElementById('resource-link').value;
+            const isAnonymous = document.getElementById('anonymous-resource').checked;
+            
+            if (!title || !category || !description) {
+                showNotification('Please fill in all required fields', 'error');
+                return;
+            }
+            
+            const newResource = {
+                id: resourcesData.nextResourceId++,
+                title: title,
+                category: category,
+                description: description,
+                link: link || null,
+                author: isAnonymous ? generateAnonymousUsername() : 'You',
+                timestamp: Date.now(),
+                likes: 0,
+                comments: []
+            };
+            
+            resourcesData.resources.push(newResource);
+            saveResourcesData();
+            
+            // Reset form and close modal
+            shareResourceForm.reset();
+            shareResourceModal.classList.add('hidden');
+            
+            // Re-render resources
+            renderResources();
+            
+            // Show notification
+            showNotification('Resource shared successfully!');
+        });
+        
+        // Add new resource comment
+        newResourceCommentForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const resourceId = parseInt(newResourceCommentForm.dataset.resourceId);
+            const content = document.getElementById('resource-comment-content').value;
+            const isAnonymous = document.getElementById('anonymous-resource-comment').checked;
+            
+            if (!content) {
+                showNotification('Please enter a comment', 'error');
+                return;
+            }
+            
+            const resourceIndex = resourcesData.resources.findIndex(r => r.id === resourceId);
+            
+            if (resourceIndex === -1) {
+                showNotification('Resource not found', 'error');
+                return;
+            }
+            
+            const newComment = {
+                id: resourcesData.nextCommentId++,
+                resourceId: resourceId,
+                content: content,
+                author: isAnonymous ? generateAnonymousUsername() : 'You',
+                timestamp: Date.now()
+            };
+            
+            // Initialize comments array if it doesn't exist
+            if (!resourcesData.resources[resourceIndex].comments) {
+                resourcesData.resources[resourceIndex].comments = [];
+            }
+            
+            resourcesData.resources[resourceIndex].comments.push(newComment);
+            saveResourcesData();
+            
+            // Reset form
+            newResourceCommentForm.reset();
+            
+            // Re-render comments
+            renderResourceComments(resourcesData.resources[resourceIndex].comments);
+            
+            // Update comment count in resource card
+            const resourceCard = document.querySelector(`.comment-count-btn[data-resource-id="${resourceId}"]`);
+            if (resourceCard) {
+                const commentCount = resourcesData.resources[resourceIndex].comments.length;
+                resourceCard.querySelector('span').textContent = commentCount;
+            }
+            
+            // Show notification
+            showNotification('Comment posted successfully!');
+        });
+        
+        // Like a resource
+        function likeResource(resourceId) {
+            const resourceIndex = resourcesData.resources.findIndex(r => r.id === resourceId);
+            
+            if (resourceIndex === -1) {
+                showNotification('Resource not found', 'error');
+                return;
+            }
+            
+            // Initialize likes if it doesn't exist
+            if (!resourcesData.resources[resourceIndex].likes) {
+                resourcesData.resources[resourceIndex].likes = 0;
+            }
+            
+            resourcesData.resources[resourceIndex].likes++;
+            saveResourcesData();
+            
+            // Update like count in UI
+            const likeButtons = document.querySelectorAll(`.like-btn[data-resource-id="${resourceId}"]`);
+            likeButtons.forEach(btn => {
+                btn.querySelector('span').textContent = resourcesData.resources[resourceIndex].likes;
+                
+                // Change icon to solid heart
+                const icon = btn.querySelector('i');
+                if (icon.classList.contains('fa-heart-o')) {
+                    icon.classList.remove('fa-heart-o');
+                    icon.classList.add('fa-heart');
+                    btn.classList.add('text-red-500');
+                }
+            });
+            
+            // Show notification
+            showNotification('Resource liked!');
+        }
+        
+        // Delete resource comment
+        function deleteResourceComment(resourceId, commentId) {
+            const resourceIndex = resourcesData.resources.findIndex(r => r.id === resourceId);
+            
+            if (resourceIndex === -1) {
+                showNotification('Resource not found', 'error');
+                return;
+            }
+            
+            const commentIndex = resourcesData.resources[resourceIndex].comments.findIndex(c => c.id === commentId);
+            
+            if (commentIndex === -1) {
+                showNotification('Comment not found', 'error');
+                return;
+            }
+            
+            resourcesData.resources[resourceIndex].comments.splice(commentIndex, 1);
+            saveResourcesData();
+            
+            // Re-render comments
+            renderResourceComments(resourcesData.resources[resourceIndex].comments);
+            
+            // Update comment count in resource card
+            const resourceCard = document.querySelector(`.comment-count-btn[data-resource-id="${resourceId}"]`);
+            if (resourceCard) {
+                const commentCount = resourcesData.resources[resourceIndex].comments.length;
+                resourceCard.querySelector('span').textContent = commentCount;
+            }
+            
+            // Show notification
+            showNotification('Comment deleted successfully!');
+        }
+        
+        // Search functionality
+        searchResourcesInput.addEventListener('input', () => {
+            const searchTerm = searchResourcesInput.value.toLowerCase().trim();
+            
+            if (!searchTerm) {
+                renderResources();
+                return;
+            }
+            
+            const filteredResources = resourcesData.resources.filter(resource => 
+                resource.title.toLowerCase().includes(searchTerm) || 
+                resource.description.toLowerCase().includes(searchTerm) ||
+                (resource.comments && resource.comments.some(comment => 
+                    comment.content.toLowerCase().includes(searchTerm)
+                ))
+            );
+            
+            renderResources(filteredResources);
+        });
+        
+        // Category filter functionality
+        categoryFilters.forEach(filter => {
+            filter.addEventListener('click', () => {
+                // Update active state
+                categoryFilters.forEach(f => {
+                    f.classList.remove('bg-primary', 'text-white');
+                    f.classList.add('bg-secondary', 'text-dark');
+                });
+                filter.classList.remove('bg-secondary', 'text-dark');
+                filter.classList.add('bg-primary', 'text-white');
+                
+                const category = filter.dataset.category;
+                
+                if (category === 'all') {
+                    renderResources();
+                    return;
+                }
+                
+                const filteredResources = resourcesData.resources.filter(resource => resource.category === category);
+                renderResources(filteredResources);
+            });
+        });
+        
+        // Save resources data to local storage
+        function saveResourcesData() {
+            localStorage.setItem('here2hear_resources', JSON.stringify(resourcesData));
+        }
+        
+        // Show notification
+        function showNotification(message, type = 'success') {
+            notificationMessage.textContent = message;
+            
+            if (type === 'error') {
+                notification.classList.remove('bg-green-500');
+                notification.classList.add('bg-red-500');
+            } else {
+                notification.classList.remove('bg-red-500');
+                notification.classList.add('bg-green-500');
+            }
+            
+            notification.classList.remove('translate-y-20', 'opacity-0');
+            
+            setTimeout(() => {
+                notification.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+        
+        // Initialize resources with sample data if empty
+        function initializeResources() {
+            if (resourcesData.resources.length === 0) {
+                const sampleResources = [
+                    {
+                        id: resourcesData.nextResourceId++,
+                        title: 'Managing Teacher Burnout: Signs and Strategies',
+                        category: 'article',
+                        description: 'Recognize the early warning signs of burnout and learn practical strategies to prevent and address it.',
+                        author: 'TeacherOf5',
+                        timestamp: Date.now() - 3 * 24 * 60 * 60 * 1000, // 3 days ago
+                        likes: 24,
+                        comments: [
+                            {
+                                id: resourcesData.nextCommentId++,
+                                resourceId: 1,
+                                content: 'This article really helped me recognize some signs I was ignoring. Thank you for sharing!',
+                                author: 'MindfulEducator',
+                                timestamp: Date.now() - 2 * 24 * 60 * 60 * 1000 // 2 days ago
+                            },
+                            {
+                                id: resourcesData.nextCommentId++,
+                                resourceId: 1,
+                                content: 'I found the section on setting boundaries particularly useful. It\'s something I struggle with.',
+                                author: 'BalancedTeacher',
+                                timestamp: Date.now() - 1 * 24 * 60 * 60 * 1000 // 1 day ago
+                            }
+                        ]
+                    },
+                    {
+                        id: resourcesData.nextResourceId++,
+                        title: '5-Minute Classroom Mindfulness',
+                        category: 'audio',
+                        description: 'Quick mindfulness exercises you can practice between classes or during breaks to reset and recharge.',
+                        author: 'MindfulEducator',
+                        timestamp: Date.now() - 5 * 24 * 60 * 60 * 1000, // 5 days ago
+                        likes: 36,
+                        comments: [
+                            {
+                                id: resourcesData.nextCommentId++,
+                                resourceId: 2,
+                                content: 'I use this every morning before my first class. It sets such a positive tone for the day!',
+                                author: 'CalmTeacher',
+                                timestamp: Date.now() - 4 * 24 * 60 * 60 * 1000 // 4 days ago
+                            }
+                        ]
+                    },
+                    {
+                        id: resourcesData.nextResourceId++,
+                        title: 'Classroom Transition Techniques',
+                        category: 'strategy',
+                        description: 'How I reduced stress during class transitions with these simple yet effective techniques.',
+                        author: 'ExperiencedTeacher',
+                        timestamp: Date.now() - 7 * 24 * 60 * 60 * 1000, // 7 days ago
+                        likes: 42,
+                        comments: [
+                            {
+                                id: resourcesData.nextCommentId++,
+                                resourceId: 3,
+                                content: 'The musical transition idea worked wonders in my classroom. My students actually look forward to transitions now!',
+                                author: 'NewTeacher123',
+                                timestamp: Date.now() - 6 * 24 * 60 * 60 * 1000 // 6 days ago
+                            },
+                            {
+                                id: resourcesData.nextCommentId++,
+                                resourceId: 3,
+                                content: 'I adapted these techniques for my high school classes and they still work! Great resource.',
+                                author: 'SecondaryTeacher',
+                                timestamp: Date.now() - 5 * 24 * 60 * 60 * 1000 // 5 days ago
+                            }
+                        ]
+                    },
+                    {
+                        id: resourcesData.nextResourceId++,
+                        title: 'Emotion Regulation Worksheet',
+                        category: 'worksheet',
+                        description: 'A guided worksheet to help you identify, understand, and manage difficult emotions in the classroom.',
+                        author: 'CounselorSarah',
+                        timestamp: Date.now() - 2 * 24 * 60 * 60 * 1000, // 2 days ago
+                        likes: 29,
+                        comments: []
+                    },
+                    {
+                        id: resourcesData.nextResourceId++,
+                        title: 'Desk Yoga for Teachers',
+                        category: 'video',
+                        description: '5-minute yoga routine you can do at your desk to relieve tension and improve focus.',
+                        author: 'YogaTeacher',
+                        timestamp: Date.now() - 4 * 24 * 60 * 60 * 1000, // 4 days ago
+                        likes: 38,
+                        comments: [
+                            {
+                                id: resourcesData.nextCommentId++,
+                                resourceId: 5,
+                                content: 'I do this every afternoon and it helps so much with my neck and shoulder tension from grading papers.',
+                                author: 'PaperGradingPro',
+                                timestamp: Date.now() - 3 * 24 * 60 * 60 * 1000 // 3 days ago
+                            }
+                        ]
+                    },
+                    {
+                        id: resourcesData.nextResourceId++,
+                        title: 'My Journey Through Teacher Anxiety',
+                        category: 'personal',
+                        description: 'Sharing my personal experience with anxiety as a teacher and the coping strategies that have helped me.',
+                        author: 'BraveEducator',
+                        timestamp: Date.now() - 6 * 24 * 60 * 60 * 1000, // 6 days ago
+                        likes: 45,
+                        comments: [
+                            {
+                                id: resourcesData.nextCommentId++,
+                                resourceId: 6,
+                                content: 'Thank you for sharing your story. It means so much to know I\'m not alone in this.',
+                                author: 'AnxiousTeacher',
+                                timestamp: Date.now() - 5 * 24 * 60 * 60 * 1000 // 5 days ago
+                            },
+                            {
+                                id: resourcesData.nextCommentId++,
+                                resourceId: 6,
+                                content: 'Your coping strategies are very similar to what I\'ve found helpful. I especially relate to the breathing techniques.',
+                                author: 'RelatableTeacher',
+                                timestamp: Date.now() - 4 * 24 * 60 * 60 * 1000 // 4 days ago
+                            }
+                        ]
+                    }
+                ];
+                
+                resourcesData.resources = sampleResources;
+                saveResourcesData();
+            }
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeResources();
+            renderResources();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Here2Hear | Peer Support Forum</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500;600;700&family=Alegreya+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#8A9A5B', // Sage green
+                        secondary: '#F5F5DC', // Warm beige
+                        tertiary: '#E5E4E2', // Light gray
+                        accent: '#A8CD9F', // Soft mint
+                        dark: '#3E4C4A', // Deep teal
+                        light: '#F8F8F8', // Off white
+                    },
+                    fontFamily: {
+                        sans: ['Alegreya Sans', 'sans-serif'],
+                        serif: ['Alegreya', 'serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .font-heading {
+                font-family: 'Alegreya', serif;
+            }
+            .font-body {
+                font-family: 'Alegreya Sans', sans-serif;
+            }
+            .bg-gradient-primary {
+                background: linear-gradient(135deg, #8A9A5B 0%, #A8CD9F 100%);
+            }
+            .thread-card {
+                @apply bg-white rounded-lg shadow-md p-6 mb-6 transition-all duration-300;
+            }
+            .thread-card:hover {
+                @apply shadow-lg transform -translate-y-1;
+            }
+            .comment-card {
+                @apply bg-white rounded-lg shadow-sm p-4 mb-4 transition-all duration-300 border-l-4 border-primary;
+            }
+            .comment-card:hover {
+                @apply shadow-md;
+            }
+            .fade-in {
+                animation: fadeIn 0.5s ease-in-out;
+            }
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(10px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+        }
+    </style>
+</head>
+<body class="bg-light font-body text-dark">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-soft sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="w-10 h-10 rounded-full bg-gradient-primary flex items-center justify-center">
+                    <i class="fa fa-heart-o text-white text-xl"></i>
+                </div>
+                <span class="text-2xl font-bold text-primary font-heading">Here2Hear</span>
+            </div>
+
+            <!-- Desktop Navigation -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="index.html" class="text-dark hover:text-primary transition-all-300">Home</a>
+                <a href="journal.html" class="text-dark hover:text-primary transition-all-300">Mood Tracking</a>
+                <a href="index.html#modules" class="text-dark hover:text-primary transition-all-300">Modules</a>
+                <a href="forum.html" class="text-primary font-medium transition-all-300">Peer Forum</a>
+                <a href="resources.html" class="text-dark hover:text-primary transition-all-300">Resources</a>
+                <a href="index.html#dashboard" class="text-dark hover:text-primary transition-all-300">Dashboard</a>
+            </div>
+
+            <!-- Mobile Navigation Toggle -->
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-dark hover:text-primary focus:outline-none">
+                    <i class="fa fa-bars text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Auth Buttons -->
+            <div class="hidden md:flex items-center space-x-4">
+                <button class="px-4 py-2 rounded-md text-primary border border-primary hover:bg-primary hover:text-white transition-all-300">Login</button>
+                <button class="px-4 py-2 rounded-md bg-primary text-white hover:bg-opacity-90 transition-all-300">Sign Up</button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t border-tertiary">
+            <div class="container mx-auto px-4 py-2 flex flex-col space-y-3">
+                <a href="index.html" class="py-2 text-dark hover:text-primary transition-all-300">Home</a>
+                <a href="journal.html" class="py-2 text-dark hover:text-primary transition-all-300">Mood Tracking</a>
+                <a href="index.html#modules" class="py-2 text-dark hover:text-primary transition-all-300">Modules</a>
+                <a href="forum.html" class="py-2 text-primary font-medium transition-all-300">Peer Forum</a>
+                <a href="resources.html" class="py-2 text-dark hover:text-primary transition-all-300">Resources</a>
+                <a href="index.html#dashboard" class="py-2 text-dark hover:text-primary transition-all-300">Dashboard</a>
+                <div class="flex space-x-4 py-2">
+                    <button class="flex-1 px-4 py-2 rounded-md text-primary border border-primary hover:bg-primary hover:text-white transition-all-300">Login</button>
+                    <button class="flex-1 px-4 py-2 rounded-md bg-primary text-white hover:bg-opacity-90 transition-all-300">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="py-12 px-4 bg-secondary bg-opacity-30 mb-12">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-6 text-dark font-heading">Peer Support <span class="text-primary">Forum</span></h1>
+            <p class="text-lg mb-8 max-w-2xl mx-auto">An anonymous community space for teachers to share experiences, ask questions, and provide mutual support.</p>
+            <button id="new-thread-btn" class="px-6 py-3 rounded-md bg-primary text-white font-medium hover:bg-opacity-90 transition-all-300 shadow-soft">
+                <i class="fa fa-plus mr-2"></i>Start New Discussion
+            </button>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 max-w-4xl mb-12">
+        <!-- Search Bar -->
+        <div class="mb-8">
+            <div class="relative">
+                <input type="text" id="search-forum" placeholder="Search discussions..." class="w-full pl-10 pr-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                <i class="fa fa-search absolute left-3 top-4 text-gray-400"></i>
+            </div>
+        </div>
+        
+        <!-- Category Filters -->
+        <div class="flex flex-wrap gap-2 mb-8">
+            <button class="category-filter px-3 py-1 bg-primary text-white rounded-full text-sm" data-category="all">All Categories</button>
+            <button class="category-filter px-3 py-1 bg-gray-200 text-gray-700 rounded-full text-sm hover:bg-gray-300" data-category="stress">Stress Management</button>
+            <button class="category-filter px-3 py-1 bg-gray-200 text-gray-700 rounded-full text-sm hover:bg-gray-300" data-category="worklife">Work-Life Balance</button>
+            <button class="category-filter px-3 py-1 bg-gray-200 text-gray-700 rounded-full text-sm hover:bg-gray-300" data-category="relationships">Student Relationships</button>
+            <button class="category-filter px-3 py-1 bg-gray-200 text-gray-700 rounded-full text-sm hover:bg-gray-300" data-category="administrative">Administrative Challenges</button>
+            <button class="category-filter px-3 py-1 bg-gray-200 text-gray-700 rounded-full text-sm hover:bg-gray-300" data-category="selfcare">Self-Care</button>
+        </div>
+        
+        <!-- Thread List -->
+        <div id="threads-container" class="space-y-6">
+            <!-- Threads will be dynamically loaded here -->
+        </div>
+        
+        <!-- No Threads Message -->
+        <div id="no-threads-message" class="text-center py-12 hidden">
+            <div class="w-24 h-24 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-4">
+                <i class="fa fa-comments text-4xl text-gray-400"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-2">No discussions yet</h3>
+            <p class="text-gray-500 mb-6">Be the first to start a discussion and connect with other educators</p>
+            <button id="start-first-thread-btn" class="px-6 py-2 rounded-md bg-primary text-white font-medium hover:bg-opacity-90 transition-all">
+                <i class="fa fa-plus mr-2"></i>Create Your First Discussion
+            </button>
+        </div>
+    </main>
+
+    <!-- New Thread Modal -->
+    <div id="new-thread-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-lg shadow-xl w-full max-w-2xl mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold font-heading">Start New Discussion</h2>
+                    <button id="close-modal-btn" class="text-gray-500 hover:text-gray-700 focus:outline-none">
+                        <i class="fa fa-times text-xl"></i>
+                    </button>
+                </div>
+                
+                <form id="new-thread-form">
+                    <div class="mb-4">
+                        <label for="thread-title" class="block text-gray-700 font-medium mb-2">Title</label>
+                        <input type="text" id="thread-title" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" placeholder="What's your discussion about?" required>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="thread-category" class="block text-gray-700 font-medium mb-2">Category</label>
+                        <select id="thread-category" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" required>
+                            <option value="">Select a category</option>
+                            <option value="stress">Stress Management</option>
+                            <option value="worklife">Work-Life Balance</option>
+                            <option value="relationships">Student Relationships</option>
+                            <option value="administrative">Administrative Challenges</option>
+                            <option value="selfcare">Self-Care</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label for="thread-content" class="block text-gray-700 font-medium mb-2">Content</label>
+                        <textarea id="thread-content" rows="6" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Share your thoughts, questions, or experiences..." required></textarea>
+                    </div>
+                    
+                    <div class="flex items-center mb-6">
+                        <input type="checkbox" id="anonymous-post" class="mr-2" checked>
+                        <label for="anonymous-post" class="text-gray-700">Post anonymously</label>
+                    </div>
+                    
+                    <div class="flex justify-end">
+                        <button type="button" id="cancel-thread-btn" class="px-6 py-2 rounded-md border border-gray-300 text-gray-700 font-medium hover:bg-gray-100 transition-all mr-4">
+                            Cancel
+                        </button>
+                        <button type="submit" class="px-6 py-2 rounded-md bg-primary text-white font-medium hover:bg-opacity-90 transition-all">
+                            Post Discussion
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Thread Detail Modal -->
+    <div id="thread-detail-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-lg shadow-xl w-full max-w-4xl mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 id="modal-thread-title" class="text-2xl font-bold font-heading"></h2>
+                    <button id="close-detail-modal-btn" class="text-gray-500 hover:text-gray-700 focus:outline-none">
+                        <i class="fa fa-times text-xl"></i>
+                    </button>
+                </div>
+                
+                <div id="thread-detail-content">
+                    <!-- Thread content will be dynamically loaded here -->
+                </div>
+                
+                <div class="border-t border-gray-200 mt-6 pt-6">
+                    <h3 class="text-xl font-semibold mb-4">Comments</h3>
+                    <div id="comments-container" class="space-y-4 mb-6">
+                        <!-- Comments will be dynamically loaded here -->
+                    </div>
+                    
+                    <form id="new-comment-form">
+                        <div class="mb-4">
+                            <textarea id="comment-content" rows="3" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Share your thoughts..." required></textarea>
+                        </div>
+                        
+                        <div class="flex items-center mb-4">
+                            <input type="checkbox" id="anonymous-comment" class="mr-2" checked>
+                            <label for="anonymous-comment" class="text-gray-700">Comment anonymously</label>
+                        </div>
+                        
+                        <div class="flex justify-end">
+                            <button type="submit" class="px-6 py-2 rounded-md bg-primary text-white font-medium hover:bg-opacity-90 transition-all">
+                                Post Comment
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="notification" class="fixed bottom-6 right-6 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 flex items-center">
+        <i class="fa fa-check-circle mr-2"></i>
+        <span id="notification-message">Operation successful!</span>
+    </div>
+
+    <script>
+        // DOM Elements
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const newThreadBtn = document.getElementById('new-thread-btn');
+        const startFirstThreadBtn = document.getElementById('start-first-thread-btn');
+        const newThreadModal = document.getElementById('new-thread-modal');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const cancelThreadBtn = document.getElementById('cancel-thread-btn');
+        const newThreadForm = document.getElementById('new-thread-form');
+        const threadsContainer = document.getElementById('threads-container');
+        const noThreadsMessage = document.getElementById('no-threads-message');
+        const searchForumInput = document.getElementById('search-forum');
+        const categoryFilters = document.querySelectorAll('.category-filter');
+        const threadDetailModal = document.getElementById('thread-detail-modal');
+        const closeDetailModalBtn = document.getElementById('close-detail-modal-btn');
+        const modalThreadTitle = document.getElementById('modal-thread-title');
+        const threadDetailContent = document.getElementById('thread-detail-content');
+        const commentsContainer = document.getElementById('comments-container');
+        const newCommentForm = document.getElementById('new-comment-form');
+        const notification = document.getElementById('notification');
+        const notificationMessage = document.getElementById('notification-message');
+        
+        // Mobile menu toggle
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Modal functionality
+        newThreadBtn.addEventListener('click', () => {
+            newThreadModal.classList.remove('hidden');
+            document.getElementById('thread-title').focus();
+        });
+        
+        startFirstThreadBtn.addEventListener('click', () => {
+            newThreadModal.classList.remove('hidden');
+            document.getElementById('thread-title').focus();
+        });
+        
+        closeModalBtn.addEventListener('click', () => {
+            newThreadModal.classList.add('hidden');
+        });
+        
+        cancelThreadBtn.addEventListener('click', () => {
+            newThreadModal.classList.add('hidden');
+        });
+        
+        closeDetailModalBtn.addEventListener('click', () => {
+            threadDetailModal.classList.add('hidden');
+        });
+        
+        // Close modals when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === newThreadModal) {
+                newThreadModal.classList.add('hidden');
+            }
+            if (e.target === threadDetailModal) {
+                threadDetailModal.classList.add('hidden');
+            }
+        });
+        
+        // Forum data storage
+        let forumData = JSON.parse(localStorage.getItem('here2hear_forum')) || {
+            threads: [],
+            nextThreadId: 1,
+            nextCommentId: 1
+        };
+        
+        // Generate anonymous username
+        function generateAnonymousUsername() {
+            const adjectives = ['Calm', 'Wise', 'Patient', 'Compassionate', 'Insightful', 'Caring', 'Reflective', 'Mindful', 'Resilient', 'Empathetic'];
+            const nouns = ['Educator', 'Teacher', 'Mentor', 'Guide', 'Instructor', 'Facilitator', 'Coach', 'Tutor', 'Trainer', 'Advisor'];
+            
+            const randomAdjective = adjectives[Math.floor(Math.random() * adjectives.length)];
+            const randomNoun = nouns[Math.floor(Math.random() * nouns.length)];
+            const randomNumber = Math.floor(100 + Math.random() * 900);
+            
+            return `${randomAdjective}${randomNoun}${randomNumber}`;
+        }
+        
+        // Format date
+        function formatDate(timestamp) {
+            const date = new Date(timestamp);
+            const options = { year: 'numeric', month: 'short', day: 'numeric', hour: 'numeric', minute: 'numeric' };
+            return date.toLocaleDateString('en-US', options);
+        }
+        
+        // Get category display name
+        function getCategoryName(category) {
+            const categories = {
+                'stress': 'Stress Management',
+                'worklife': 'Work-Life Balance',
+                'relationships': 'Student Relationships',
+                'administrative': 'Administrative Challenges',
+                'selfcare': 'Self-Care'
+            };
+            
+            return categories[category] || category;
+        }
+        
+        // Get category color
+        function getCategoryColor(category) {
+            const colors = {
+                'stress': 'bg-red-100 text-red-800',
+                'worklife': 'bg-blue-100 text-blue-800',
+                'relationships': 'bg-green-100 text-green-800',
+                'administrative': 'bg-purple-100 text-purple-800',
+                'selfcare': 'bg-yellow-100 text-yellow-800'
+            };
+            
+            return colors[category] || 'bg-gray-100 text-gray-800';
+        }
+        
+        // Render threads
+        function renderThreads(threads = forumData.threads) {
+            if (threads.length === 0) {
+                threadsContainer.classList.add('hidden');
+                noThreadsMessage.classList.remove('hidden');
+                return;
+            }
+            
+            threadsContainer.classList.remove('hidden');
+            noThreadsMessage.classList.add('hidden');
+            
+            // Clear container
+            threadsContainer.innerHTML = '';
+            
+            // Sort threads by most recent first
+            const sortedThreads = [...threads].sort((a, b) => b.timestamp - a.timestamp);
+            
+            // Add threads to container
+            sortedThreads.forEach(thread => {
+                const threadCard = document.createElement('div');
+                threadCard.className = 'thread-card fade-in';
+                
+                const categoryColor = getCategoryColor(thread.category);
+                
+                threadCard.innerHTML = `
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-xl font-semibold">${thread.title}</h3>
+                        <span class="inline-block px-2 py-1 rounded-full text-xs font-medium ${categoryColor}">${getCategoryName(thread.category)}</span>
+                    </div>
+                    <p class="text-gray-600 mb-4 line-clamp-2">${thread.content}</p>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 rounded-full bg-primary bg-opacity-20 flex items-center justify-center mr-2">
+                                <span class="font-medium text-primary">${thread.author.charAt(0)}</span>
+                            </div>
+                            <span class="text-sm">${thread.author}</span>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <span class="text-sm text-gray-500">${formatDate(thread.timestamp)}</span>
+                            <span class="flex items-center text-sm text-gray-500">
+                                <i class="fa fa-comment text-primary mr-1"></i> ${thread.comments ? thread.comments.length : 0}
+                            </span>
+                            <button class="view-thread-btn text-primary hover:underline" data-id="${thread.id}">
+                                View Discussion
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                threadsContainer.appendChild(threadCard);
+                
+                // Add event listener to view thread button
+                const viewBtn = threadCard.querySelector('.view-thread-btn');
+                viewBtn.addEventListener('click', () => {
+                    viewThread(thread.id);
+                });
+            });
+        }
+        
+        // View thread details
+        function viewThread(threadId) {
+            const thread = forumData.threads.find(t => t.id === threadId);
+            
+            if (!thread) {
+                showNotification('Thread not found', 'error');
+                return;
+            }
+            
+            modalThreadTitle.textContent = thread.title;
+            
+            const categoryColor = getCategoryColor(thread.category);
+            
+            threadDetailContent.innerHTML = `
+                <div class="flex items-start mb-4">
+                    <div class="w-10 h-10 rounded-full bg-primary bg-opacity-20 flex items-center justify-center mr-3 flex-shrink-0">
+                        <span class="font-medium text-primary">${thread.author.charAt(0)}</span>
+                    </div>
+                    <div>
+                        <div class="flex items-center mb-1">
+                            <h4 class="font-medium mr-2">${thread.author}</h4>
+                            <span class="text-xs text-dark opacity-60">${formatDate(thread.timestamp)}</span>
+                        </div>
+                        <p class="text-dark opacity-80 mb-2">${thread.content}</p>
+                        <span class="inline-block px-2 py-1 rounded-full text-xs font-medium ${categoryColor}">${getCategoryName(thread.category)}</span>
+                    </div>
+                </div>
+            `;
+            
+            // Render comments
+            renderComments(thread.comments || []);
+            
+            // Store current thread ID in form for comment submission
+            newCommentForm.dataset.threadId = threadId;
+            
+            // Show modal
+            threadDetailModal.classList.remove('hidden');
+        }
+        
+        // Render comments
+        function renderComments(comments) {
+            // Clear container
+            commentsContainer.innerHTML = '';
+            
+            if (comments.length === 0) {
+                commentsContainer.innerHTML = `
+                    <div class="text-center py-8">
+                        <p class="text-gray-500">No comments yet. Be the first to share your thoughts!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Sort comments by oldest first
+            const sortedComments = [...comments].sort((a, b) => a.timestamp - b.timestamp);
+            
+            // Add comments to container
+            sortedComments.forEach(comment => {
+                const commentCard = document.createElement('div');
+                commentCard.className = 'comment-card fade-in';
+                
+                commentCard.innerHTML = `
+                    <div class="flex items-start">
+                        <div class="w-8 h-8 rounded-full bg-primary bg-opacity-20 flex items-center justify-center mr-3 flex-shrink-0">
+                            <span class="font-medium text-primary">${comment.author.charAt(0)}</span>
+                        </div>
+                        <div class="flex-grow">
+                            <div class="flex items-center justify-between mb-1">
+                                <h5 class="font-medium">${comment.author}</h5>
+                                <span class="text-xs text-dark opacity-60">${formatDate(comment.timestamp)}</span>
+                            </div>
+                            <p class="text-dark opacity-80">${comment.content}</p>
+                            <div class="flex justify-end mt-2">
+                                <button class="delete-comment-btn text-gray-400 hover:text-red-500 text-sm" data-thread-id="${comment.threadId}" data-comment-id="${comment.id}">
+                                    <i class="fa fa-trash-o mr-1"></i> Delete
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                commentsContainer.appendChild(commentCard);
+                
+                // Add event listener to delete comment button
+                const deleteBtn = commentCard.querySelector('.delete-comment-btn');
+                deleteBtn.addEventListener('click', () => {
+                    if (confirm('Are you sure you want to delete this comment?')) {
+                        deleteComment(comment.threadId, comment.id);
+                    }
+                });
+            });
+        }
+        
+        // Add new thread
+        newThreadForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const title = document.getElementById('thread-title').value;
+            const category = document.getElementById('thread-category').value;
+            const content = document.getElementById('thread-content').value;
+            const isAnonymous = document.getElementById('anonymous-post').checked;
+            
+            if (!title || !category || !content) {
+                showNotification('Please fill in all required fields', 'error');
+                return;
+            }
+            
+            const newThread = {
+                id: forumData.nextThreadId++,
+                title: title,
+                category: category,
+                content: content,
+                author: isAnonymous ? generateAnonymousUsername() : 'You',
+                timestamp: Date.now(),
+                comments: []
+            };
+            
+            forumData.threads.push(newThread);
+            saveForumData();
+            
+            // Reset form and close modal
+            newThreadForm.reset();
+            newThreadModal.classList.add('hidden');
+            
+            // Re-render threads
+            renderThreads();
+            
+            // Show notification
+            showNotification('Discussion posted successfully!');
+        });
+        
+        // Add new comment
+        newCommentForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const threadId = parseInt(newCommentForm.dataset.threadId);
+            const content = document.getElementById('comment-content').value;
+            const isAnonymous = document.getElementById('anonymous-comment').checked;
+            
+            if (!content) {
+                showNotification('Please enter a comment', 'error');
+                return;
+            }
+            
+            const threadIndex = forumData.threads.findIndex(t => t.id === threadId);
+            
+            if (threadIndex === -1) {
+                showNotification('Thread not found', 'error');
+                return;
+            }
+            
+            const newComment = {
+                id: forumData.nextCommentId++,
+                threadId: threadId,
+                content: content,
+                author: isAnonymous ? generateAnonymousUsername() : 'You',
+                timestamp: Date.now()
+            };
+            
+            // Initialize comments array if it doesn't exist
+            if (!forumData.threads[threadIndex].comments) {
+                forumData.threads[threadIndex].comments = [];
+            }
+            
+            forumData.threads[threadIndex].comments.push(newComment);
+            saveForumData();
+            
+            // Reset form
+            newCommentForm.reset();
+            
+            // Re-render comments
+            renderComments(forumData.threads[threadIndex].comments);
+            
+            // Show notification
+            showNotification('Comment posted successfully!');
+        });
+        
+        // Delete comment
+        function deleteComment(threadId, commentId) {
+            const threadIndex = forumData.threads.findIndex(t => t.id === threadId);
+            
+            if (threadIndex === -1) {
+                showNotification('Thread not found', 'error');
+                return;
+            }
+            
+            const commentIndex = forumData.threads[threadIndex].comments.findIndex(c => c.id === commentId);
+            
+            if (commentIndex === -1) {
+                showNotification('Comment not found', 'error');
+                return;
+            }
+            
+            forumData.threads[threadIndex].comments.splice(commentIndex, 1);
+            saveForumData();
+            
+            // Re-render comments
+            renderComments(forumData.threads[threadIndex].comments);
+            
+            // Show notification
+            showNotification('Comment deleted successfully!');
+        }
+        
+        // Search functionality
+        searchForumInput.addEventListener('input', () => {
+            const searchTerm = searchForumInput.value.toLowerCase().trim();
+            
+            if (!searchTerm) {
+                renderThreads();
+                return;
+            }
+            
+            const filteredThreads = forumData.threads.filter(thread => 
+                thread.title.toLowerCase().includes(searchTerm) || 
+                thread.content.toLowerCase().includes(searchTerm) ||
+                (thread.comments && thread.comments.some(comment => 
+                    comment.content.toLowerCase().includes(searchTerm)
+                ))
+            );
+            
+            renderThreads(filteredThreads);
+        });
+        
+        // Category filter functionality
+        categoryFilters.forEach(filter => {
+            filter.addEventListener('click', () => {
+                // Update active state
+                categoryFilters.forEach(f => {
+                    f.classList.remove('bg-primary', 'text-white');
+                    f.classList.add('bg-gray-200', 'text-gray-700');
+                });
+                filter.classList.remove('bg-gray-200', 'text-gray-700');
+                filter.classList.add('bg-primary', 'text-white');
+                
+                const category = filter.dataset.category;
+                
+                if (category === 'all') {
+                    renderThreads();
+                    return;
+                }
+                
+                const filteredThreads = forumData.threads.filter(thread => thread.category === category);
+                renderThreads(filteredThreads);
+            });
+        });
+        
+        // Save forum data to local storage
+        function saveForumData() {
+            localStorage.setItem('here2hear_forum', JSON.stringify(forumData));
+        }
+        
+        // Show notification
+        function showNotification(message, type = 'success') {
+            notificationMessage.textContent = message;
+            
+            if (type === 'error') {
+                notification.classList.remove('bg-green-500');
+                notification.classList.add('bg-red-500');
+            } else {
+                notification.classList.remove('bg-red-500');
+                notification.classList.add('bg-green-500');
+            }
+            
+            notification.classList.remove('translate-y-20', 'opacity-0');
+            
+            setTimeout(() => {
+                notification.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+        
+        // Initialize forum with sample data if empty
+        function initializeForum() {
+            if (forumData.threads.length === 0) {
+                const sampleThreads = [
+                    {
+                        id: forumData.nextThreadId++,
+                        title: 'Coping with end-of-year stress',
+                        category: 'stress',
+                        content: 'How do you all manage the increasing workload as the school year comes to an end? I find myself feeling overwhelmed with grading, reports, and preparing for next year. Any tips would be greatly appreciated!',
+                        author: 'WiseEducator456',
+                        timestamp: Date.now() - 3 * 24 * 60 * 60 * 1000, // 3 days ago
+                        comments: [
+                            {
+                                id: forumData.nextCommentId++,
+                                threadId: 1,
+                                content: 'I schedule specific blocks of time for grading and stick to them strictly. When the time is up, I stop and move to self-care. It helps me maintain boundaries.',
+                                author: 'PatientTeacher789',
+                                timestamp: Date.now() - 2 * 24 * 60 * 60 * 1000 // 2 days ago
+                            },
+                            {
+                                id: forumData.nextCommentId++,
+                                threadId: 1,
+                                content: 'I prioritize tasks and let go of perfectionism. Not everything needs to be perfect. Focus on what truly matters for your students.',
+                                author: 'CompassionateMentor234',
+                                timestamp: Date.now() - 1 * 24 * 60 * 60 * 1000 // 1 day ago
+                            }
+                        ]
+                    },
+                    {
+                        id: forumData.nextThreadId++,
+                        title: 'Maintaining work-life balance during busy periods',
+                        category: 'worklife',
+                        content: 'Does anyone have strategies for maintaining work-life balance during particularly busy periods, like parent-teacher conferences or exam periods? I find myself bringing work home every night and it\'s starting to take a toll.',
+                        author: 'MindfulInstructor567',
+                        timestamp: Date.now() - 5 * 24 * 60 * 60 * 1000, // 5 days ago
+                        comments: [
+                            {
+                                id: forumData.nextCommentId++,
+                                threadId: 2,
+                                content: 'I set a strict "leave work at work" policy for myself. After a certain time, I don\'t check work emails or do any schoolwork. It was hard at first, but it\'s been crucial for my mental health.',
+                                author: 'BalancedTeacher123',
+                                timestamp: Date.now() - 4 * 24 * 60 * 60 * 1000 // 4 days ago
+                            }
+                        ]
+                    },
+                    {
+                        id: forumData.nextThreadId++,
+                        title: 'Self-care routines that actually work for teachers',
+                        category: 'selfcare',
+                        content: 'Let\'s share self-care practices that we\'ve found effective in our busy schedules. What small things do you do regularly to take care of yourself?',
+                        author: 'CaringFacilitator890',
+                        timestamp: Date.now() - 7 * 24 * 60 * 60 * 1000, // 7 days ago
+                        comments: [
+                            {
+                                id: forumData.nextCommentId++,
+                                threadId: 3,
+                                content: 'I start each day with 10 minutes of meditation before getting out of bed. It sets a calm tone for the day, no matter what challenges come my way.',
+                                author: 'PeacefulEducator345',
+                                timestamp: Date.now() - 6 * 24 * 60 * 60 * 1000 // 6 days ago
+                            },
+                            {
+                                id: forumData.nextCommentId++,
+                                threadId: 3,
+                                content: 'I have a "no screens" rule for the last hour before bed. Instead, I read fiction or practice gentle yoga. It helps me sleep better and feel more rested.',
+                                author: 'RestfulTeacher678',
+                                timestamp: Date.now() - 5 * 24 * 60 * 60 * 1000 // 5 days ago
+                            },
+                            {
+                                id: forumData.nextCommentId++,
+                                threadId: 3,
+                                content: 'I make sure to take a proper lunch break away from my desk every day. Even just 15 minutes outside for a walk makes a huge difference in my energy levels for the afternoon.',
+                                author: 'EnergizedInstructor901',
+                                timestamp: Date.now() - 4 * 24 * 60 * 60 * 1000 // 4 days ago
+                            }
+                        ]
+                    }
+                ];
+                
+                forumData.threads = sampleThreads;
+                saveForumData();
+            }
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeForum();
+            renderThreads();
+        });
+    </script>
+</body>
+</html>
